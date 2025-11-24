@@ -1,0 +1,49 @@
+@page
+@model SIMS.Pages.Courses.CreateModel
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<h1>Create Course</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<form method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="Course.CourseCode" class="form-label">Course Code</label>
+                <input asp-for="Course.CourseCode" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Course.CourseName" class="form-label">Course Name</label>
+                <input asp-for="Course.CourseName" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Course.Description" class="form-label">Description</label>
+                <textarea asp-for="Course.Description" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Course.Credits" class="form-label">Credits</label>
+                <input asp-for="Course.Credits" type="number" min="1" max="6" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Course.FacultyId" class="form-label">Faculty</label>
+                <select asp-for="Course.FacultyId" class="form-select" required>
+                    <option value="">-- Select Faculty --</option>
+                    @foreach (var faculty in Model.Faculties)
+                    {
+                        <option value="@faculty.Id">@faculty.FacultyName</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>

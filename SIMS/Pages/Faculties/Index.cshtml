@@ -1,0 +1,78 @@
+@page
+@model SIMS.Pages.Faculties.IndexModel
+@{
+    ViewData["Title"] = "Faculties";
+}
+
+<div class="page-header animate-fade-in-up">
+    <h1>🏛️ Faculties Management</h1>
+    <p class="lead text-muted">Manage all faculties</p>
+</div>
+
+<div class="mb-4">
+    <a asp-page="Create" class="btn btn-modern btn-gradient-primary">✨ Add New Faculty</a>
+
+<div class="alert alert-info mt-3 mb-4">
+    <strong><i class="fas fa-info-circle"></i> Action Buttons:</strong>
+    <span class="ms-3">
+        <button class="btn btn-sm btn-info" disabled><i class="fas fa-eye"></i></button> View Details
+    </span>
+    <span class="ms-2">
+        <button class="btn btn-sm btn-warning" disabled><i class="fas fa-edit"></i></button> Edit
+    </span>
+    <span class="ms-2">
+        <button class="btn btn-sm btn-danger" disabled><i class="fas fa-trash"></i></button> Delete
+    </span>
+</div>
+</div>
+
+<table class="table table-modern animate-slide-in-left">
+    <thead>
+        <tr>
+            <th>Faculty Code</th>
+            <th>Faculty Name</th>
+            <th>Dean</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var faculty in Model.Faculties)
+        {
+            <tr>
+                <td><strong>@faculty.FacultyCode</strong></td>
+                <td>@faculty.FacultyName</td>
+                <td>@faculty.Dean</td>
+                <td>@faculty.Email</td>
+                <td>@faculty.Phone</td>
+                <td>
+                    <span class="badge @(faculty.IsActive ? "bg-success" : "bg-secondary")">
+                        @(faculty.IsActive ? "Active" : "Inactive")
+                    </span>
+                </td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <a asp-page="Details" asp-route-id="@faculty.Id" class="btn btn-sm btn-info" title="Details">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a asp-page="Edit" asp-route-id="@faculty.Id" class="btn btn-sm btn-warning" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a asp-page="Delete" asp-route-id="@faculty.Id" class="btn btn-sm btn-danger" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Faculties.Any())
+{
+    <div class="alert alert-info">
+        No faculties found. Click "Add New Faculty" to create one.
+    </div>
+}

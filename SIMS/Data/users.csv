@@ -1,0 +1,9 @@
+Id,Username,PasswordHash,Email,FullName,Role,CreatedAt,IsActive
+1,admin,jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=,admin@sims.edu,System Administrator,Admin,11/24/2025 00:00:00,True
+2,quoc@gmail.com,jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=,quoc@gmail.com,Văn Quốc,Student,11/25/2025 14:03:30,True
+3,khanh@gmail.com,jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=,khanh@gmail.com,Duy Khánh,Student,11/25/2025 14:04:29,True
+4,hkhanh@gmail.com,jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=,hkhanh@gmail.com,Hồ Khánh,Student,11/25/2025 14:05:01,True
+5,vphuc@gmail.com,jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=,vphuc@gmail.com,Viết Phúc,Student,11/25/2025 14:06:21,True
+6,tchuong@gmail.com,jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=,tchuong@gmail.com,Thanh Chương,Student,11/25/2025 14:07:18,True
+7,giang@gmail.com,jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=,giang@gmail.com,Giang,FacultyAdmin,11/25/2025 14:32:07,True
+8,qnhu@gmail.com,jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=,qnhu@gmail.com,Quỳnh Như,Lecturer,11/25/2025 14:40:38,True

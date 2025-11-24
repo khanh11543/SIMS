@@ -1,0 +1,2 @@
+Id,ClassId,RoomId,DayOfWeek,TimeSlot,StartTime,EndTime,StartDate,EndDate,Notes,IsActive
+1,1,1,Monday,Slot1,07:00:00,09:30:00,11/24/2025 00:00:00,12/24/2025 00:00:00,,True

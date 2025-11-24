@@ -1,0 +1,128 @@
+@page
+@model SIMS.Pages.Classes.DetailsModel
+@{
+    ViewData["Title"] = "Class Details";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-chalkboard-teacher me-2"></i>Class Details
+        </h2>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Class Code</dt>
+                <dd class="col-sm-9"><strong>@Model.Class.ClassCode</strong></dd>
+
+                <dt class="col-sm-3">Class Name</dt>
+                <dd class="col-sm-9">@Model.Class.ClassName</dd>
+
+                <dt class="col-sm-3">Course</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Course != null)
+                    {
+                        <span><strong>@Model.Course.CourseCode</strong> - @Model.Course.CourseName</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">N/A</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Lecturer</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Lecturer != null)
+                    {
+                        <span>@Model.Lecturer.FullName (@Model.Lecturer.LecturerCode)</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Not assigned</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Enrollment</dt>
+                <dd class="col-sm-9">
+                    <div class="d-flex align-items-center">
+                        <span class="me-3"><strong>@Model.Class.CurrentStudents / @Model.Class.MaxStudents</strong> students</span>
+                        @{
+                            var availableSlots = Model.Class.MaxStudents - Model.Class.CurrentStudents;
+                            var fillPercentage = Model.Class.MaxStudents > 0 ? (Model.Class.CurrentStudents * 100.0 / Model.Class.MaxStudents) : 0;
+                        }
+                        @if (availableSlots > 0)
+                        {
+                            <span class="badge bg-success">@availableSlots slots available</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Full</span>
+                        }
+                    </div>
+                    <div class="progress mt-2" style="height: 8px;">
+                        <div class="progress-bar @(fillPercentage >= 100 ? "bg-danger" : fillPercentage >= 80 ? "bg-warning" : "bg-success")" 
+                             role="progressbar" 
+                             style="width: @fillPercentage%">
+                        </div>
+                    </div>
+                </dd>
+
+                <dt class="col-sm-3">Semester</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(Model.Class.Semester))
+                    {
+                        <span>@Model.Class.Semester @Model.Class.Year</span>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Not specified</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Notes</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(Model.Class.Notes))
+                    {
+                        @Model.Class.Notes
+                    }
+                    else
+                    {
+                        <span class="text-muted">No notes</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3">Status</dt>
+                <dd class="col-sm-9">
+                    @if (Model.Class.IsActive)
+                    {
+                        <span class="badge bg-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Inactive</span>
+                    }
+                </dd>
+            </dl>
+
+            <div class="mt-4">
+                <a asp-page="Students" asp-route-id="@Model.Class.Id" class="btn btn-primary">
+                    <i class="fas fa-users me-2"></i>View Students
+                </a>
+                <a asp-page="Schedules" asp-route-id="@Model.Class.Id" class="btn btn-success">
+                    <i class="fas fa-calendar-alt me-2"></i>View Schedule
+                </a>
+                <a asp-page="Edit" asp-route-id="@Model.Class.Id" class="btn btn-warning">
+                    <i class="fas fa-edit me-2"></i>Edit
+                </a>
+                <a asp-page="Delete" asp-route-id="@Model.Class.Id" class="btn btn-danger">
+                    <i class="fas fa-trash me-2"></i>Delete
+                </a>
+                <a asp-page="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

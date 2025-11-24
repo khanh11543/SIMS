@@ -1,0 +1,87 @@
+@page
+@model SIMS.Pages.Rooms.EditModel
+@{
+    ViewData["Title"] = "Edit Room";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-edit me-2"></i>Edit Room
+        </h2>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" asp-for="Room.Id" />
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Room.RoomCode" class="form-label"></label>
+                        <input asp-for="Room.RoomCode" class="form-control" />
+                        <span asp-validation-for="Room.RoomCode" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Room.RoomName" class="form-label"></label>
+                        <input asp-for="Room.RoomName" class="form-control" />
+                        <span asp-validation-for="Room.RoomName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Room.Building" class="form-label"></label>
+                        <input asp-for="Room.Building" class="form-control" />
+                        <span asp-validation-for="Room.Building" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Room.Capacity" class="form-label"></label>
+                        <input asp-for="Room.Capacity" class="form-control" type="number" />
+                        <span asp-validation-for="Room.Capacity" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Room.RoomType" class="form-label"></label>
+                        <select asp-for="Room.RoomType" class="form-select">
+                            <option value="">-- Select Type --</option>
+                            <option value="Classroom">Classroom</option>
+                            <option value="Lab">Lab</option>
+                            <option value="Hall">Hall</option>
+                        </select>
+                        <span asp-validation-for="Room.RoomType" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Room.IsActive" class="form-label"></label>
+                        <div class="form-check form-switch">
+                            <input asp-for="Room.IsActive" class="form-check-input" type="checkbox" />
+                            <label class="form-check-label" asp-for="Room.IsActive"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Room.Equipment" class="form-label"></label>
+                    <textarea asp-for="Room.Equipment" class="form-control" rows="3" placeholder="e.g., Projector; Whiteboard; AC"></textarea>
+                    <span asp-validation-for="Room.Equipment" class="text-danger"></span>
+                    <small class="text-muted">Separate multiple items with semicolon (;)</small>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-gradient">
+                        <i class="fas fa-save me-2"></i>Update Room
+                    </button>
+                    <a asp-page="Index" class="btn btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

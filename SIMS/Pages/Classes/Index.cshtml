@@ -1,0 +1,153 @@
+@page
+@model SIMS.Pages.Classes.IndexModel
+@{
+    ViewData["Title"] = "Classes Management";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">
+            <i class="fas fa-chalkboard-teacher me-2"></i>Classes Management
+        </h2>
+        <a asp-page="Create" class="btn btn-gradient">
+            <i class="fas fa-plus me-2"></i>Add New Class
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="alert alert-info">
+        <strong><i class="fas fa-info-circle"></i> Action Buttons:</strong>
+        <span class="ms-3">
+            <button class="btn btn-sm btn-primary" disabled><i class="fas fa-users"></i></button> View Students
+        </span>
+        <span class="ms-2">
+            <button class="btn btn-sm btn-success" disabled><i class="fas fa-calendar-alt"></i></button> View Schedule
+        </span>
+        <span class="ms-2">
+            <button class="btn btn-sm btn-info" disabled><i class="fas fa-eye"></i></button> View Details
+        </span>
+        <span class="ms-2">
+            <button class="btn btn-sm btn-warning" disabled><i class="fas fa-edit"></i></button> Edit
+        </span>
+        <span class="ms-2">
+            <button class="btn btn-sm btn-danger" disabled><i class="fas fa-trash"></i></button> Delete
+        </span>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Class Code</th>
+                            <th>Class Name</th>
+                            <th>Course</th>
+                            <th>Lecturer</th>
+                            <th>Students</th>
+                            <th>Semester</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cls in Model.Classes)
+                        {
+                            var course = Model.Courses.FirstOrDefault(c => c.Id == cls.CourseId);
+                            var lecturer = cls.LecturerId.HasValue ? Model.Lecturers.FirstOrDefault(l => l.Id == cls.LecturerId.Value) : null;
+                            var availableSlots = cls.MaxStudents - cls.CurrentStudents;
+                            var fillPercentage = cls.MaxStudents > 0 ? (cls.CurrentStudents * 100.0 / cls.MaxStudents) : 0;
+
+                            <tr>
+                                <td><strong>@cls.ClassCode</strong></td>
+                                <td>@cls.ClassName</td>
+                                <td>
+                                    @if (course != null)
+                                    {
+                                        <span>@course.CourseCode</span><br />
+                                        <small class="text-muted">@course.CourseName</small>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">N/A</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (lecturer != null)
+                                    {
+                                        <span>@lecturer.FullName</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Not assigned</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <span class="me-2">@cls.CurrentStudents / @cls.MaxStudents</span>
+                                        @if (availableSlots > 0)
+                                        {
+                                            <span class="badge bg-success">@availableSlots slots</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Full</span>
+                                        }
+                                    </div>
+                                    <div class="progress mt-1" style="height: 5px;">
+                                        <div class="progress-bar @(fillPercentage >= 100 ? "bg-danger" : fillPercentage >= 80 ? "bg-warning" : "bg-success")" 
+                                             role="progressbar" 
+                                             style="width: @fillPercentage%">
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(cls.Semester))
+                                    {
+                                        <span>@cls.Semester @cls.Year</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (cls.IsActive)
+                                    {
+                                        <span class="badge bg-success">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Inactive</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a asp-page="Students" asp-route-id="@cls.Id" class="btn btn-sm btn-primary" title="View Students">
+                                            <i class="fas fa-users"></i>
+                                        </a>
+                                        <a asp-page="Schedules" asp-route-id="@cls.Id" class="btn btn-sm btn-success" title="View Schedule">
+                                            <i class="fas fa-calendar-alt"></i>
+                                        </a>
+                                        <a asp-page="Details" asp-route-id="@cls.Id" class="btn btn-sm btn-info" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a asp-page="Edit" asp-route-id="@cls.Id" class="btn btn-sm btn-warning" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a asp-page="Delete" asp-route-id="@cls.Id" class="btn btn-sm btn-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

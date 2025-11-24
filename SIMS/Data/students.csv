@@ -1,0 +1,6 @@
+Id,StudentCode,FullName,UserId,DateOfBirth,Email,Phone,Address,Major,EnrollmentDate,GPA,IsActive
+1,SV001,Văn Quốc,2,11/11/2004 00:00:00,quoc@gmail.com,0915232111,Đăk Nông,SE,11/25/2025 14:03:30,0,True
+2,SV002,Duy Khánh,3,11/17/2004 00:00:00,khanh@gmail.com,0915232222,Đăk Nông,SE,11/25/2025 14:04:29,0,True
+3,SV003,Hồ Khánh,4,01/12/2005 00:00:00,hkhanh@gmail.com,0915232333,Đăk Nông,SE,11/25/2025 14:05:01,0,True
+4,SV004,Viết Phúc,5,01/23/2005 00:00:00,vphuc@gmail.com,0915232444,Đăk Nông,CE,11/25/2025 14:06:21,0,True
+5,SV005,Thanh Chương,6,10/17/2003 00:00:00,tchuong@gmail.com,0915232555,Ninh Thuận,SE,11/25/2025 14:07:18,0,True

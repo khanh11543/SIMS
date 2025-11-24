@@ -1,0 +1,65 @@
+@page
+@model SIMS.Pages.Enrollments.CreateModel
+@{
+    ViewData["Title"] = "Create Enrollment";
+}
+
+<h1>Create Enrollment</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="alert alert-success">@Model.SuccessMessage</div>
+}
+
+<form method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label class="form-label">Students <span class="text-danger">*</span></label>
+                <select name="SelectedStudentIds" class="form-select" multiple size="10" required>
+                    @foreach (var student in Model.Students)
+                    {
+                        <option value="@student.Value">@student.Text</option>
+                    }
+                </select>
+                <small class="text-muted">Hold Ctrl (Windows) or Cmd (Mac) to select multiple students</small>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Enrollment.CourseId" class="form-label">Course</label>
+                <select asp-for="Enrollment.CourseId" asp-items="Model.Courses" class="form-select" required>
+                    <option value="">-- Select Course --</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Enrollment.ClassId" class="form-label">Class</label>
+                <select asp-for="Enrollment.ClassId" asp-items="Model.Classes" class="form-select" required>
+                    <option value="">-- Select Class --</option>
+                </select>
+                <small class="text-muted">Select a class with available slots</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label asp-for="Enrollment.Semester" class="form-label">Semester</label>
+                <select asp-for="Enrollment.Semester" class="form-select" required>
+                    <option value="">-- Select Semester --</option>
+                    <option value="Fall">Fall</option>
+                    <option value="Spring">Spring</option>
+                    <option value="Summer">Summer</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Enrollment.Year" class="form-label">Year</label>
+                <input asp-for="Enrollment.Year" type="number" min="2020" max="2030" class="form-control" required />
+            </div>
+        </div>
+    </div>
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Enroll</button>
+        <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>

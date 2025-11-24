@@ -1,0 +1,75 @@
+@page
+@model SIMS.Pages.Students.IndexModel
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="page-header animate-fade-in-up">
+    <h1>👥 Students Management</h1>
+    <p class="lead text-muted">Manage all student records</p>
+</div>
+
+<div class="alert alert-info mb-3">
+    <strong><i class="fas fa-info-circle"></i> Action Buttons:</strong>
+    <span class="ms-3">
+        <button class="btn btn-sm btn-info" disabled><i class="fas fa-eye"></i></button> View Details
+    </span>
+    <span class="ms-2">
+        <button class="btn btn-sm btn-warning" disabled><i class="fas fa-edit"></i></button> Edit
+    </span>
+    <span class="ms-2">
+        <button class="btn btn-sm btn-danger" disabled><i class="fas fa-trash"></i></button> Delete
+    </span>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <a asp-page="Create" class="btn btn-modern btn-gradient-primary">✨ Add New Student</a>
+    </div>
+    <div class="col-md-6">
+        <form method="get">
+            <div class="input-group">
+                <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Search students..." />
+                <button type="submit" class="btn btn-modern btn-gradient-primary">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-modern animate-slide-in-left">
+    <thead>
+        <tr>
+            <th>Student Code</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Major</th>
+            <th>GPA</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var student in Model.Students)
+        {
+            <tr>
+                <td>@student.StudentCode</td>
+                <td>@student.FullName</td>
+                <td>@student.Email</td>
+                <td>@student.Major</td>
+                <td>@(student.GPA > 0 ? student.GPA.ToString("F2") : "N/A")</td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <a asp-page="Details" asp-route-id="@student.Id" class="btn btn-sm btn-info" title="Details">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a asp-page="Edit" asp-route-id="@student.Id" class="btn btn-sm btn-warning" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a asp-page="Delete" asp-route-id="@student.Id" class="btn btn-sm btn-danger" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

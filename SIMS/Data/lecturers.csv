@@ -1,0 +1,2 @@
+Id,LecturerCode,FullName,DateOfBirth,Email,Phone,Address,FacultyId,Degree,Specialization,JoinDate,IsActive,UserId
+1,LEC001,Quỳnh Như,09/16/1999 00:00:00,qnhu@gmail.com,0915232777,Sài Gòn,1,Master,Software Engineer,11/25/2025 00:00:00,True,8

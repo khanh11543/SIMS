@@ -1,0 +1,159 @@
+@page
+@model SIMS.Pages.Classes.StudentsModel
+@{
+    ViewData["Title"] = "Class Students";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-users me-2"></i>Students in Class
+        </h2>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-gradient-primary text-white">
+            <h5 class="mb-0">Class Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Class Code:</dt>
+                        <dd class="col-sm-8"><strong>@Model.Class.ClassCode</strong></dd>
+                        
+                        <dt class="col-sm-4">Class Name:</dt>
+                        <dd class="col-sm-8">@Model.Class.ClassName</dd>
+                        
+                        <dt class="col-sm-4">Course:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Course != null)
+                            {
+                                <span>@Model.Course.CourseCode - @Model.Course.CourseName</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Lecturer:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Lecturer != null)
+                            {
+                                <span>@Model.Lecturer.FullName</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not assigned</span>
+                            }
+                        </dd>
+                        
+                        <dt class="col-sm-4">Semester:</dt>
+                        <dd class="col-sm-8">@Model.Class.Semester @Model.Class.Year</dd>
+                        
+                        <dt class="col-sm-4">Enrollment:</dt>
+                        <dd class="col-sm-8">
+                            <strong>@Model.Class.CurrentStudents / @Model.Class.MaxStudents</strong> students
+                            @{
+                                var fillPercentage = Model.Class.MaxStudents > 0 ? (Model.Class.CurrentStudents * 100.0 / Model.Class.MaxStudents) : 0;
+                            }
+                            <div class="progress mt-1" style="height: 5px;">
+                                <div class="progress-bar @(fillPercentage >= 100 ? "bg-danger" : fillPercentage >= 80 ? "bg-warning" : "bg-success")" 
+                                     role="progressbar" 
+                                     style="width: @fillPercentage%">
+                                </div>
+                            </div>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Students.Any())
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>Enrolled Students (@Model.Students.Count())
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Student ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Enrollment Date</th>
+                                <th>Status</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var index = 1;
+                            }
+                            @foreach (var item in Model.Students)
+                            {
+                                <tr>
+                                    <td>@index</td>
+                                    <td><strong>@item.Student.StudentCode</strong></td>
+                                    <td>@item.Student.FullName</td>
+                                    <td>@item.Student.Email</td>
+                                    <td>@item.Enrollment.EnrollmentDate.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        @switch (item.Enrollment.Status)
+                                        {
+                                            case SIMS.Models.Enums.EnrollmentStatus.Active:
+                                                <span class="badge bg-success">Active</span>
+                                                break;
+                                            case SIMS.Models.Enums.EnrollmentStatus.Completed:
+                                                <span class="badge bg-primary">Completed</span>
+                                                break;
+                                            case SIMS.Models.Enums.EnrollmentStatus.Dropped:
+                                                <span class="badge bg-danger">Dropped</span>
+                                                break;
+                                            case SIMS.Models.Enums.EnrollmentStatus.Pending:
+                                                <span class="badge bg-warning">Pending</span>
+                                                break;
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.Enrollment.Grade.HasValue)
+                                        {
+                                            <strong>@item.Enrollment.Grade.Value.ToString("F2")</strong>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                </tr>
+                                index++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            No students enrolled in this class yet.
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-page="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Classes
+        </a>
+        <a asp-page="Details" asp-route-id="@Model.Class.Id" class="btn btn-info">
+            <i class="fas fa-info-circle me-2"></i>Class Details
+        </a>
+    </div>
+</div>

@@ -1,0 +1,104 @@
+@page
+@model SIMS.Pages.Lecturers.MyClassesModel
+@{
+    ViewData["Title"] = "My Classes";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-chalkboard-teacher me-2"></i>My Classes
+        </h2>
+        <p class="text-muted">Welcome, @Model.Lecturer.FullName (@Model.Lecturer.LecturerCode)</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!Model.Classes.Any())
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            You are not currently assigned to any classes.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var cls in Model.Classes)
+            {
+                var course = Model.Courses.FirstOrDefault(c => c.Id == cls.CourseId);
+                var enrollmentCount = Model.ClassEnrollmentCounts.ContainsKey(cls.Id) ? Model.ClassEnrollmentCounts[cls.Id] : 0;
+                var scheduleCount = Model.ClassScheduleCounts.ContainsKey(cls.Id) ? Model.ClassScheduleCounts[cls.Id] : 0;
+                var fillPercentage = cls.MaxStudents > 0 ? (cls.CurrentStudents * 100.0 / cls.MaxStudents) : 0;
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-book me-2"></i>@cls.ClassCode
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title">@cls.ClassName</h6>
+                            
+                            @if (course != null)
+                            {
+                                <p class="text-muted mb-2">
+                                    <strong>Course:</strong> @course.CourseCode - @course.CourseName<br />
+                                    <strong>Credits:</strong> @course.Credits
+                                </p>
+                            }
+
+                            <div class="mb-3">
+                                <strong>Semester:</strong> @cls.Semester @cls.Year
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span><strong>Students:</strong> @cls.CurrentStudents / @cls.MaxStudents</span>
+                                    <span class="badge @(fillPercentage >= 100 ? "bg-danger" : fillPercentage >= 80 ? "bg-warning" : "bg-success")">
+                                        @fillPercentage.ToString("F0")%
+                                    </span>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar @(fillPercentage >= 100 ? "bg-danger" : fillPercentage >= 80 ? "bg-warning" : "bg-success")" 
+                                         role="progressbar" 
+                                         style="width: @fillPercentage%">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <span class="badge bg-info">
+                                    <i class="fas fa-calendar-alt me-1"></i>@scheduleCount schedule slot(s)
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-grid gap-2">
+                                <a asp-page="TakeAttendance" asp-route-id="@cls.Id" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-clipboard-check me-1"></i>Take Attendance
+                                </a>
+                                <a asp-page="ClassGrades" asp-route-id="@cls.Id" class="btn btn-warning btn-sm">
+                                    <i class="fas fa-graduation-cap me-1"></i>Manage Grades
+                                </a>
+                                <a asp-page="ClassStudents" asp-route-id="@cls.Id" class="btn btn-info btn-sm">
+                                    <i class="fas fa-users me-1"></i>View Students
+                                </a>
+                                <a asp-page="ClassSchedule" asp-route-id="@cls.Id" class="btn btn-success btn-sm">
+                                    <i class="fas fa-calendar-alt me-1"></i>View Schedule
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

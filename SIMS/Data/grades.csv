@@ -1,0 +1,5 @@
+Id,EnrollmentId,StudentId,ClassId,AttendanceScore,AttendanceWeight,RegularScore,RegularWeight,MidtermScore,MidtermWeight,FinalScore,FinalWeight,TotalScore,LetterGrade,IsPassed,Notes,UpdatedAt,UpdatedBy
+1,1,1,1,10,10,9,20,9,30,9,40,9.1,A+,True,,11/24/2025 14:51:16,8
+2,2,2,1,10,10,10,20,10,30,10,40,10,A+,True,,11/24/2025 14:51:16,8
+3,3,4,2,10,10,10,20,10,30,10,40,10,A+,True,,11/24/2025 14:51:50,8
+4,4,5,2,10,10,10,20,9.5,30,10,40,9.85,A+,True,,11/24/2025 14:51:50,8

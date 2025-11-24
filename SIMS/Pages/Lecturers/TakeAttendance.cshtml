@@ -1,0 +1,275 @@
+@page
+@using SIMS.Models
+@using SIMS.Models.Enums
+@model SIMS.Pages.Lecturers.TakeAttendanceModel
+@{
+    ViewData["Title"] = "Take Attendance";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-page="MyClasses">My Classes</a></li>
+                    <li class="breadcrumb-item"><a asp-page="ClassSchedule" asp-route-id="@Model.Class.Id">@Model.Class.ClassCode</a></li>
+                    <li class="breadcrumb-item active">Take Attendance</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-clipboard-check me-2"></i>Take Attendance
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h5>@Model.Course.CourseCode - @Model.Course.CourseName</h5>
+                            <p class="text-muted mb-0">
+                                <strong>Class:</strong> @Model.Class.ClassCode (@Model.Class.ClassName)<br />
+                                <strong>Total Students:</strong> @Model.Students.Count
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["InfoMessage"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <i class="fas fa-info-circle me-2"></i>@TempData["InfoMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form method="post">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Attendance Date</strong></label>
+                            <div class="input-group">
+                                <input type="date" asp-for="AttendanceDate" class="form-control" 
+                                       onchange="window.location.href='?id=@Model.Class.Id&date=' + this.value" />
+                                <button class="btn btn-outline-secondary" type="button" 
+                                        onclick="document.querySelector('input[name=AttendanceDate]').value='@DateTime.Today.ToString("yyyy-MM-dd")'; window.location.href='?id=@Model.Class.Id&date=@DateTime.Today.ToString("yyyy-MM-dd")'">
+                                    <i class="fas fa-calendar-day me-1"></i>Today
+                                </button>
+                            </div>
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                @if (Model.Schedules.Any())
+                                {
+                                    <span class="text-success">This class is normally scheduled on @Model.Schedules.First().DayOfWeek</span>
+                                }
+                                else
+                                {
+                                    <span class="text-warning">No class normally scheduled for @Model.AttendanceDate.DayOfWeek</span>
+                                }
+                                <br/>You can select a different date for makeup classes or special sessions.
+                            </small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Schedule Slot</strong></label>
+                            @if (Model.Schedules.Any())
+                            {
+                                <select asp-for="SelectedScheduleId" class="form-select" onchange="this.form.submit()">
+                                    @foreach (var schedule in Model.Schedules)
+                                    {
+                                        var slotInfo = schedule.TimeSlot.GetDisplayName();
+                                        var isRegularDay = schedule.DayOfWeek.Equals(Model.AttendanceDate.DayOfWeek.ToString(), StringComparison.OrdinalIgnoreCase);
+                                        <option value="@schedule.Id">
+                                            @slotInfo @(!isRegularDay ? $"(Regular: {schedule.DayOfWeek})" : "")
+                                        </option>
+                                    }
+                                </select>
+                                @if (!Model.Schedules.First().DayOfWeek.Equals(Model.AttendanceDate.DayOfWeek.ToString(), StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <small class="text-info">
+                                        <i class="fas fa-exclamation-circle me-1"></i>Makeup/Special session - recording attendance for a different day
+                                    </small>
+                                }
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning mb-0">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>No schedules available for this class
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm bg-light">
+                    <div class="card-body">
+                        <h6 class="mb-3"><i class="fas fa-info-circle me-2"></i>Attendance Status Legend</h6>
+                        <div class="row">
+                            <div class="col-6 mb-2">
+                                <span class="badge bg-success">Present</span> - Student attended
+                            </div>
+                            <div class="col-6 mb-2">
+                                <span class="badge bg-danger">Absent</span> - Student was absent
+                            </div>
+                            <div class="col-6 mb-2">
+                                <span class="badge bg-warning text-dark">Late</span> - Student arrived late
+                            </div>
+                            <div class="col-6 mb-2">
+                                <span class="badge bg-info">Excused</span> - Excused absence
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas fa-users me-2"></i>Student Attendance</h5>
+                    @if (Model.Schedules.Any())
+                    {
+                        <div>
+                            <button type="button" class="btn btn-sm btn-success" onclick="markAll('Present')">
+                                <i class="fas fa-check-circle me-1"></i>All Present
+                            </button>
+                            <button type="button" class="btn btn-sm btn-danger" onclick="markAll('Absent')">
+                                <i class="fas fa-times-circle me-1"></i>All Absent
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="card-body">
+                @if (Model.Schedules.Any())
+                {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">#</th>
+                                <th style="width: 15%;">Student Code</th>
+                                <th style="width: 25%;">Student Name</th>
+                                <th style="width: 15%;">Status</th>
+                                <th style="width: 40%;">Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Students.Count; i++)
+                            {
+                                var student = Model.Students[i];
+                                var existingAtt = Model.ExistingAttendance.ContainsKey(student.Student.Id) 
+                                    ? Model.ExistingAttendance[student.Student.Id] 
+                                    : null;
+                                var defaultStatus = existingAtt?.Status ?? AttendanceStatus.Present;
+                                var defaultNotes = existingAtt?.Notes ?? "";
+
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>
+                                        <strong>@student.Student.StudentCode</strong>
+                                        <input type="hidden" name="AttendanceInputs[@i].StudentId" value="@student.Student.Id" />
+                                    </td>
+                                    <td>@student.Student.FullName</td>
+                                    <td>
+                                        <select name="AttendanceInputs[@i].Status" class="form-select form-select-sm attendance-status">
+                                            <option value="@((int)AttendanceStatus.Present)" selected="@(defaultStatus == AttendanceStatus.Present)">Present</option>
+                                            <option value="@((int)AttendanceStatus.Absent)" selected="@(defaultStatus == AttendanceStatus.Absent)">Absent</option>
+                                            <option value="@((int)AttendanceStatus.Late)" selected="@(defaultStatus == AttendanceStatus.Late)">Late</option>
+                                            <option value="@((int)AttendanceStatus.Excused)" selected="@(defaultStatus == AttendanceStatus.Excused)">Excused</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="text" name="AttendanceInputs[@i].Notes" 
+                                               value="@defaultNotes" 
+                                               class="form-control form-control-sm" 
+                                               placeholder="Optional notes..." />
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-page="ClassSchedule" asp-route-id="@Model.Class.Id" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Schedule
+                    </a>
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-save me-2"></i>Save Attendance
+                    </button>
+                </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning mb-0">
+                        <h5 class="alert-heading"><i class="fas fa-calendar-times me-2"></i>No Schedules Available</h5>
+                        <p class="mb-0">There are no schedules configured for this class yet.</p>
+                        <hr>
+                        <p class="mb-0">Please contact the administrator to set up class schedules.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </form>
+
+    <div class="mt-4">
+        <a asp-page="AttendanceReport" asp-route-id="@Model.Class.Id" class="btn btn-info">
+            <i class="fas fa-chart-bar me-2"></i>View Attendance Report
+        </a>
+    </div>
+</div>
+
+<script>
+    function markAll(status) {
+        const selects = document.querySelectorAll('.attendance-status');
+        selects.forEach(select => {
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].text === status) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        });
+    }
+
+    function updateAttendance() {
+        const form = document.querySelector('form');
+        const date = document.querySelector('[name="AttendanceDate"]').value;
+        const scheduleId = document.querySelector('[name="SelectedScheduleId"]').value;
+        const classId = '@Model.Class.Id';
+        window.location.href = `?id=${classId}&date=${date}&scheduleId=${scheduleId}`;
+    }
+</script>
+
+<style>
+    .attendance-status option[value="0"] { color: #28a745; }
+    .attendance-status option[value="1"] { color: #dc3545; }
+    .attendance-status option[value="2"] { color: #ffc107; }
+    .attendance-status option[value="3"] { color: #17a2b8; }
+</style>

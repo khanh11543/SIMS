@@ -1,0 +1,188 @@
+@using SIMS.Helpers
+@using SIMS.Models.Enums
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var currentUser = SessionHelper.GetUser(HttpContextAccessor.HttpContext!.Session);
+    var isAuthenticated = currentUser != null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SIMS 2025</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SIMS.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @if (isAuthenticated)
+    {
+        <!-- Sidebar Dashboard Layout -->
+        <div class="sidebar-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3> SIMS 2025</h3>
+                    <p class="sidebar-subtitle">Student Information System</p>
+                </div>
+                
+                <div class="sidebar-user">
+                    <div class="user-avatar">@currentUser!.FullName.Substring(0, 1)</div>
+                    <div class="user-info">
+                        <h6>@currentUser.FullName</h6>
+                        <span class="badge bg-gradient-primary">@currentUser.Role</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a asp-page="/Index" class="sidebar-nav-item">
+                        <span class="nav-icon"></span>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+
+                    @if (currentUser.Role == UserRole.Admin)
+                    {
+                        <div class="nav-section-title">Management</div>
+                        <a asp-page="/Students/Index" class="sidebar-nav-item">
+                            <span class="nav-icon"></span>
+                            <span class="nav-text">Students</span>
+                        </a>
+                        <a asp-page="/Courses/Index" class="sidebar-nav-item">
+                            <span class="nav-icon"></span>
+                            <span class="nav-text">Courses</span>
+                        </a>
+                        <a asp-page="/Enrollments/Index" class="sidebar-nav-item">
+                            <span class="nav-icon">📝</span>
+                            <span class="nav-text">Enrollments</span>
+                        </a>
+                        <a asp-page="/Faculties/Index" class="sidebar-nav-item">
+                            <span class="nav-icon">🏛️</span>
+                            <span class="nav-text">Faculties</span>
+                        </a>
+                        <a asp-page="/Lecturers/Index" class="sidebar-nav-item">
+                            <span class="nav-icon">👨‍🏫</span>
+                            <span class="nav-text">Lecturers</span>
+                        </a>
+                        <a asp-page="/Classes/Index" class="sidebar-nav-item">
+                            <span class="nav-icon">🎓</span>
+                            <span class="nav-text">Classes</span>
+                        </a>
+                        <a asp-page="/Rooms/Index" class="sidebar-nav-item">
+                            <span class="nav-icon">🚪</span>
+                            <span class="nav-text">Rooms</span>
+                        </a>
+                        <a asp-page="/Schedules/Index" class="sidebar-nav-item">
+                            <span class="nav-icon">📅</span>
+                            <span class="nav-text">Schedules</span>
+                        </a>
+                        <a asp-page="/Users/Index" class="sidebar-nav-item">
+                            <span class="nav-icon">👥</span>
+                            <span class="nav-text">User Management</span>
+                        </a>
+                    }
+                    else if (currentUser.Role == UserRole.Student)
+                    {
+                        <div class="nav-section-title">My Portal</div>
+                        <a asp-page="/Students/Profile" class="sidebar-nav-item">
+                            <span class="nav-icon">👤</span>
+                            <span class="nav-text">My Profile</span>
+                        </a>
+                        <a asp-page="/Students/MyGrades" class="sidebar-nav-item">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">My Grades</span>
+                        </a>
+                        <a asp-page="/Students/MySchedule" class="sidebar-nav-item">
+                            <span class="nav-icon">📅</span>
+                            <span class="nav-text">My Schedule</span>
+                        </a>
+                    }
+                    else if (currentUser.Role == UserRole.Lecturer)
+                    {
+                        <div class="nav-section-title">Lecturer Portal</div>
+                        <a asp-page="/Lecturers/MyClasses" class="sidebar-nav-item">
+                            <span class="nav-icon">🎓</span>
+                            <span class="nav-text">My Classes</span>
+                        </a>
+                    }
+                    else if (currentUser.Role == UserRole.FacultyAdmin)
+                    {
+                        <div class="nav-section-title">Faculty Management</div>
+                        <a asp-page="/Faculties/MyFaculty" class="sidebar-nav-item">
+                            <span class="nav-icon">🏛️</span>
+                            <span class="nav-text">My Faculty</span>
+                        </a>
+                        <a asp-page="/Lecturers/Index" class="sidebar-nav-item">
+                            <span class="nav-icon">👨‍🏫</span>
+                            <span class="nav-text">Faculty Lecturers</span>
+                        </a>
+                        <a asp-page="/Courses/Index" class="sidebar-nav-item">
+                            <span class="nav-icon">📚</span>
+                            <span class="nav-text">Faculty Courses</span>
+                        </a>
+                    }
+                </nav>
+
+                <div class="sidebar-footer">
+                    <a asp-page="/Account/ChangePassword" class="btn btn-link text-white text-decoration-none mb-2" style="width: 100%;">
+                        <i class="fas fa-key"></i> Change Password
+                    </a>
+                    <a asp-page="/Account/Logout" class="btn btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <header class="topbar">
+                    <button class="sidebar-toggle" id="sidebarToggle"></button>
+                    <div class="topbar-title">@ViewData["Title"]</div>
+                    <div class="topbar-user">
+                        <span>Welcome, @currentUser.FullName</span>
+                    </div>
+                </header>
+
+                <main class="content-area">
+                    @RenderBody()
+                </main>
+
+                <footer class="footer-modern">
+                    <div class="container-fluid">
+                        &copy; 2025 - SIMS 2025 - Student Information Management System
+                    </div>
+                </footer>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Login Page Layout (No Sidebar) -->
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-gradient-primary border-bottom box-shadow mb-3">
+                <div class="container">
+                    <a class="navbar-brand fw-bold" asp-area="" asp-page="/Index"> SIMS 2025</a>
+                </div>
+            </nav>
+        </header>
+        <div class="container">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+
+        <footer class="footer-modern border-top text-muted">
+            <div class="container">
+                &copy; 2025 - SIMS 2025 - Student Information Management System
+            </div>
+        </footer>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,207 @@
+@page
+@model SIMS.Pages.Classes.SchedulesModel
+@{
+    ViewData["Title"] = "Class Schedules";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-calendar-week me-2"></i>Class Schedule
+        </h2>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-gradient-primary text-white">
+            <h5 class="mb-0">Class Information</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Class Code:</dt>
+                        <dd class="col-sm-8"><strong>@Model.Class.ClassCode</strong></dd>
+                        
+                        <dt class="col-sm-4">Class Name:</dt>
+                        <dd class="col-sm-8">@Model.Class.ClassName</dd>
+                        
+                        <dt class="col-sm-4">Course:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Course != null)
+                            {
+                                <span>@Model.Course.CourseCode - @Model.Course.CourseName</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Lecturer:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Lecturer != null)
+                            {
+                                <span>@Model.Lecturer.FullName</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not assigned</span>
+                            }
+                        </dd>
+                        
+                        <dt class="col-sm-4">Semester:</dt>
+                        <dd class="col-sm-8">@Model.Class.Semester @Model.Class.Year</dd>
+                        
+                        <dt class="col-sm-4">Schedule Period:</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Schedules.Any())
+                            {
+                                var firstSchedule = Model.Schedules.First();
+                                <span>@firstSchedule.StartDate.ToString("MMM dd, yyyy") - @firstSchedule.EndDate.ToString("MMM dd, yyyy")</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not set</span>
+                            }
+                        </dd>
+                        
+                        <dt class="col-sm-4">Total Slots:</dt>
+                        <dd class="col-sm-8"><strong>@Model.Schedules.Count()</strong> slots per week</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Schedules.Any())
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    <i class="fas fa-clock me-2"></i>Weekly Schedule (@Model.Schedules.Count() sessions)
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Duration</th>
+                                <th>Room</th>
+                                <th>Period</th>
+                                <th>Notes</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var schedule in Model.Schedules.OrderBy(s => GetDayOrder(s.DayOfWeek)).ThenBy(s => s.StartTime))
+                            {
+                                var room = Model.Rooms.FirstOrDefault(r => r.Id == schedule.RoomId);
+                                var duration = schedule.EndTime - schedule.StartTime;
+                                
+                                <tr>
+                                    <td>
+                                        <span class="badge bg-primary">@schedule.DayOfWeek</span>
+                                    </td>
+                                    <td>
+                                        <strong>@schedule.StartTime.ToString("hh\\:mm")</strong> - @schedule.EndTime.ToString("hh\\:mm")
+                                    </td>
+                                    <td>
+                                        @duration.TotalHours.ToString("F1") hours
+                                    </td>
+                                    <td>
+                                        @if (room != null)
+                                        {
+                                            <div>
+                                                <strong>@room.RoomCode</strong> - @room.RoomName<br />
+                                                <small class="text-muted">@room.Building</small>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Unknown Room</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <small>
+                                            @schedule.StartDate.ToString("MM/dd/yy")<br/>
+                                            to @schedule.EndDate.ToString("MM/dd/yy")
+                                        </small>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(schedule.Notes))
+                                        {
+                                            <small>@schedule.Notes</small>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (schedule.IsActive)
+                                        {
+                                            <span class="badge bg-success">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Inactive</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Total weekly hours:</strong> @Model.Schedules.Sum(s => (s.EndTime - s.StartTime).TotalHours).ToString("F1") hours
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            No schedule slots configured for this class yet.
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-page="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Classes
+        </a>
+        <a asp-page="Details" asp-route-id="@Model.Class.Id" class="btn btn-info">
+            <i class="fas fa-info-circle me-2"></i>Class Details
+        </a>
+        @{
+            var userRole = SIMS.Helpers.SessionHelper.GetUserRole(HttpContext);
+        }
+        @if (userRole == SIMS.Models.Enums.UserRole.Admin || userRole == SIMS.Models.Enums.UserRole.FacultyAdmin)
+        {
+            <a asp-page="/Schedules/Create" class="btn btn-success">
+                <i class="fas fa-plus me-2"></i>Add Schedule Slot
+            </a>
+        }
+    </div>
+</div>
+
+@functions {
+    int GetDayOrder(string day)
+    {
+        return day switch
+        {
+            "Monday" => 1,
+            "Tuesday" => 2,
+            "Wednesday" => 3,
+            "Thursday" => 4,
+            "Friday" => 5,
+            "Saturday" => 6,
+            "Sunday" => 7,
+            _ => 8
+        };
+    }
+}

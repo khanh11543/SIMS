@@ -1,0 +1,154 @@
+@page
+@model SIMS.Pages.Lecturers.ClassStudentsModel
+@{
+    ViewData["Title"] = "Class Students & Grades";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-users me-2"></i>Class Students & Grades
+        </h2>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-2">Class</dt>
+                    <dd class="col-sm-10"><strong>@Model.Class.ClassCode</strong> - @Model.Class.ClassName</dd>
+
+                    <dt class="col-sm-2">Course</dt>
+                    <dd class="col-sm-10">
+                        @if (Model.Course != null)
+                        {
+                            <span>@Model.Course.CourseCode - @Model.Course.CourseName (@Model.Course.Credits credits)</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-2">Semester</dt>
+                    <dd class="col-sm-10">@Model.Class.Semester @Model.Class.Year</dd>
+
+                    <dt class="col-sm-2">Enrollment</dt>
+                    <dd class="col-sm-10">
+                        @{
+                            var fillPercentage = Model.Class.MaxStudents > 0 ? (Model.Class.CurrentStudents * 100.0 / Model.Class.MaxStudents) : 0;
+                        }
+                        <span class="me-2"><strong>@Model.Class.CurrentStudents / @Model.Class.MaxStudents</strong> students</span>
+                        <span class="badge @(fillPercentage >= 100 ? "bg-danger" : fillPercentage >= 80 ? "bg-warning" : "bg-success")">
+                            @fillPercentage.ToString("F0")%
+                        </span>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!Model.Enrollments.Any())
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            No students enrolled in this class yet.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>Student List
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">#</th>
+                                    <th style="width: 15%;">Student Code</th>
+                                    <th style="width: 25%;">Full Name</th>
+                                    <th style="width: 25%;">Email</th>
+                                    <th style="width: 15%;">Status</th>
+                                    <th style="width: 15%;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (int i = 0; i < Model.Grades.Count; i++)
+                                {
+                                    var gradeInput = Model.Grades[i];
+                                    var student = Model.Students.FirstOrDefault(s => s.Id == gradeInput.StudentId);
+                                    var enrollment = Model.Enrollments.FirstOrDefault(e => e.Id == gradeInput.EnrollmentId);
+
+                                    <tr>
+                                        <td>@(i + 1)</td>
+                                        <td>
+                                            @if (student != null)
+                                            {
+                                                <strong>@student.StudentCode</strong>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (student != null)
+                                            {
+                                                @student.FullName
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (student != null)
+                                            {
+                                                <small>@student.Email</small>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (enrollment != null)
+                                            {
+                                                @switch (enrollment.Status)
+                                                {
+                                                    case SIMS.Models.Enums.EnrollmentStatus.Active:
+                                                        <span class="badge bg-success">Active</span>
+                                                        break;
+                                                    case SIMS.Models.Enums.EnrollmentStatus.Completed:
+                                                        <span class="badge bg-info">Completed</span>
+                                                        break;
+                                                    case SIMS.Models.Enums.EnrollmentStatus.Dropped:
+                                                        <span class="badge bg-warning">Dropped</span>
+                                                        break;
+                                                    case SIMS.Models.Enums.EnrollmentStatus.Pending:
+                                                        <span class="badge bg-secondary">Pending</span>
+                                                        break;
+                                                }
+                                            }
+                                        </td>
+                                        <td>
+                                            <a asp-page="/Lecturers/ClassGrades" asp-route-id="@Model.Class.Id" class="btn btn-sm btn-primary">
+                                                <i class="fas fa-graduation-cap me-1"></i>View/Edit Grades
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-3">
+                        <a asp-page="MyClasses" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to My Classes
+                        </a>
+                        <a asp-page="ClassSchedule" asp-route-id="@Model.Class.Id" class="btn btn-success">
+                            <i class="fas fa-calendar-alt me-2"></i>View Schedule
+                        </a>
+                        <a asp-page="ClassGrades" asp-route-id="@Model.Class.Id" class="btn btn-primary">
+                            <i class="fas fa-graduation-cap me-2"></i>Manage Grades
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+</div>

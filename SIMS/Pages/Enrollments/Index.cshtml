@@ -1,0 +1,83 @@
+@page
+@model SIMS.Pages.Enrollments.IndexModel
+@{
+    ViewData["Title"] = "Enrollments";
+}
+
+<div class="page-header animate-fade-in-up">
+    <h1>📝 Enrollments Management</h1>
+    <p class="lead text-muted">Manage all student enrollments</p>
+</div>
+
+<div class="mb-4">
+    <a asp-page="Create" class="btn btn-modern btn-gradient-primary">✨ New Enrollment</a>
+</div>
+
+<div class="alert alert-info mb-3">
+    <strong><i class="fas fa-info-circle"></i> Action Buttons:</strong>
+    <span class="ms-3">
+        <button class="btn btn-sm btn-warning" disabled><i class="fas fa-edit"></i></button> Edit Enrollment
+    </span>
+    <span class="ms-2">
+        <button class="btn btn-sm btn-danger" disabled><i class="fas fa-trash"></i></button> Delete Enrollment
+    </span>
+</div>
+
+<table class="table table-modern animate-slide-in-left">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Class</th>
+            <th>Enrollment Date</th>
+            <th>Status</th>
+            <th>Grade</th>
+            <th>Semester</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Enrollments)
+        {
+            <tr>
+                <td>@item.StudentName</td>
+                <td>@item.CourseName</td>
+                <td>
+                    <span class="badge bg-info">@item.ClassName</span>
+                </td>
+                <td>@item.Enrollment.EnrollmentDate.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @switch (item.Enrollment.Status)
+                    {
+                        case SIMS.Models.Enums.EnrollmentStatus.Active:
+                            <span class="badge bg-success">Active</span>
+                            break;
+                        case SIMS.Models.Enums.EnrollmentStatus.Completed:
+                            <span class="badge bg-primary">Completed</span>
+                            break;
+                        case SIMS.Models.Enums.EnrollmentStatus.Dropped:
+                            <span class="badge bg-danger">Dropped</span>
+                            break;
+                        case SIMS.Models.Enums.EnrollmentStatus.Pending:
+                            <span class="badge bg-warning">Pending</span>
+                            break;
+                    }
+                </td>
+                <td>@(item.Enrollment.Grade?.ToString("F2") ?? "-")</td>
+                <td>@item.Enrollment.Semester</td>
+                <td>@item.Enrollment.Year</td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <a asp-page="Edit" asp-route-id="@item.Enrollment.Id" class="btn btn-sm btn-warning" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a asp-page="Delete" asp-route-id="@item.Enrollment.Id" class="btn btn-sm btn-danger" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

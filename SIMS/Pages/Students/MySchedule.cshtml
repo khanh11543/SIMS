@@ -1,0 +1,242 @@
+@page
+@using SIMS.Models.Enums
+@model SIMS.Pages.Students.MyScheduleModel
+@{
+    ViewData["Title"] = "My Schedule";
+}
+
+<div class="container-fluid">
+    <div class="page-header animate-fade-in-up">
+        <h1>📅 My Weekly Schedule</h1>
+        <p class="lead text-muted">View your class schedule by week</p>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (Model.Student != null)
+    {
+        <!-- Week Navigation -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-4">
+                        <div class="d-flex gap-2">
+                            <a asp-page="/Students/MySchedule" asp-route-weekStart="@Model.PreviousWeekStart.ToString("yyyy-MM-dd")" class="btn btn-outline-primary">
+                                <i class="fas fa-chevron-left"></i> Previous Week
+                            </a>
+                            <a asp-page="/Students/MySchedule" class="btn btn-primary">
+                                Today
+                            </a>
+                            <a asp-page="/Students/MySchedule" asp-route-weekStart="@Model.NextWeekStart.ToString("yyyy-MM-dd")" class="btn btn-outline-primary">
+                                Next Week <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h5 class="mb-0">
+                            Week: @Model.CurrentWeekStart.ToString("dd/MM/yyyy") - @Model.CurrentWeekEnd.ToString("dd/MM/yyyy")
+                        </h5>
+                    </div>
+                    <div class="col-md-4">
+                        <form method="get" class="row g-2">
+                            <div class="col-auto">
+                                <label class="col-form-label">Jump to:</label>
+                            </div>
+                            <div class="col">
+                                <input type="week" name="weekStart" class="form-control" value="@Model.CurrentWeekStart.ToString("yyyy-\\WMM")" />
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-success">Go</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendar View -->
+        <div class="card dashboard-card animate-slide-in-up">
+            <div class="card-header bg-gradient-primary text-white">
+                <h5 class="mb-0">Weekly Calendar</h5>
+            </div>
+            <div class="card-body p-0">
+                @if (Model.Schedules.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-bordered schedule-calendar mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="time-column">Time</th>
+                                    <th>Monday</th>
+                                    <th>Tuesday</th>
+                                    <th>Wednesday</th>
+                                    <th>Thursday</th>
+                                    <th>Friday</th>
+                                    <th>Saturday</th>
+                                    <th>Sunday</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var slot in Enum.GetValues<TimeSlot>())
+                                {
+                                    <tr>
+                                        <td class="time-column">
+                                            <strong>@slot.GetDisplayName()</strong><br/>
+                                            <small class="text-muted">@slot.GetTimeRange()</small>
+                                        </td>
+                                        @foreach (var day in new[] { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" })
+                                        {
+                                            var schedule = Model.Schedules.FirstOrDefault(s => s.DayOfWeek == day && s.TimeSlot == slot);
+                                            <td class="schedule-cell @(schedule != null ? "has-class" : "")">
+                                                @if (schedule != null)
+                                                {
+                                                    <div class="class-card">
+                                                        <div class="class-code">@schedule.CourseCode</div>
+                                                        <div class="class-name">@schedule.CourseName</div>
+                                                        <div class="class-info">
+                                                            <small>
+                                                                <i class="fas fa-chalkboard me-1"></i>@schedule.ClassCode<br/>
+                                                                <i class="fas fa-door-open me-1"></i>@schedule.RoomName<br/>
+                                                                <i class="fas fa-user me-1"></i>@schedule.LecturerName
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </td>
+                                        }
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info m-3">
+                        <i class="fas fa-info-circle me-2"></i>You don't have any scheduled classes for this week.
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .dashboard-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+    .dashboard-card .card-header {
+        border: none;
+        padding: 20px;
+    }
+
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .schedule-calendar {
+        font-size: 0.9rem;
+    }
+
+    .schedule-calendar th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+        color: #495057;
+        text-align: center;
+        padding: 15px 10px;
+    }
+
+    .schedule-calendar .time-column {
+        background-color: #e9ecef;
+        width: 120px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .schedule-cell {
+        padding: 5px;
+        vertical-align: top;
+        min-height: 100px;
+        background-color: #fff;
+    }
+
+    .schedule-cell.has-class {
+        background-color: #f0f8ff;
+    }
+
+    .class-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        height: 100%;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .class-code {
+        font-weight: bold;
+        font-size: 1rem;
+        margin-bottom: 5px;
+    }
+
+    .class-name {
+        font-size: 0.85rem;
+        margin-bottom: 8px;
+        opacity: 0.95;
+    }
+
+    .class-info {
+        font-size: 0.75rem;
+        opacity: 0.9;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        padding-top: 8px;
+    }
+
+    .class-info i {
+        opacity: 0.8;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @@keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    .animate-slide-in-up {
+        animation: slideInUp 0.6s ease-out;
+    }
+</style>

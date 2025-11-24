@@ -1,0 +1,117 @@
+@page
+@model SIMS.Pages.Lecturers.CreateModel
+@{
+    ViewData["Title"] = "Create Lecturer";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-plus me-2"></i>Create New Lecturer
+        </h2>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="alert alert-info mb-3">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Auto-Generated:</strong>
+                <ul class="mb-0 mt-2">
+                    <li><strong>Lecturer Code</strong> will be automatically generated (e.g., LEC001, LEC002, etc.)</li>
+                    <li><strong>User Account</strong> will be created with username = email address and default password = <code>123456</code></li>
+                </ul>
+            </div>
+            
+            <form method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Lecturer.FullName" class="form-label">Full Name</label>
+                        <input asp-for="Lecturer.FullName" class="form-control" placeholder="Full name" required />
+                        <span asp-validation-for="Lecturer.FullName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Lecturer.DateOfBirth" class="form-label">Date of Birth</label>
+                        <input asp-for="Lecturer.DateOfBirth" class="form-control" type="date" required />
+                        <span asp-validation-for="Lecturer.DateOfBirth" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Lecturer.Email" class="form-label">Email</label>
+                        <input asp-for="Lecturer.Email" class="form-control" type="email" placeholder="email@sims.edu" required />
+                        <span asp-validation-for="Lecturer.Email" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Lecturer.Phone" class="form-label">Phone</label>
+                        <input asp-for="Lecturer.Phone" class="form-control" placeholder="Phone number" />
+                        <span asp-validation-for="Lecturer.Phone" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Lecturer.FacultyId" class="form-label">Faculty</label>
+                        <select asp-for="Lecturer.FacultyId" class="form-select" required>
+                            <option value="">-- Select Faculty --</option>
+                            @foreach (var faculty in Model.Faculties)
+                            {
+                                <option value="@faculty.Id">@faculty.FacultyName (@faculty.FacultyCode)</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Lecturer.FacultyId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Lecturer.Address" class="form-label">Address</label>
+                    <textarea asp-for="Lecturer.Address" class="form-control" rows="2" placeholder="Address"></textarea>
+                    <span asp-validation-for="Lecturer.Address" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Lecturer.Degree" class="form-label">Degree</label>
+                        <select asp-for="Lecturer.Degree" class="form-select">
+                            <option value="">-- Select Degree --</option>
+                            <option value="Bachelor">Bachelor</option>
+                            <option value="Master">Master</option>
+                            <option value="PhD">PhD</option>
+                        </select>
+                        <span asp-validation-for="Lecturer.Degree" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Lecturer.Specialization" class="form-label">Specialization</label>
+                        <input asp-for="Lecturer.Specialization" class="form-control" placeholder="e.g., Software Engineering" />
+                        <span asp-validation-for="Lecturer.Specialization" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Lecturer.JoinDate" class="form-label">Join Date</label>
+                        <input asp-for="Lecturer.JoinDate" class="form-control" type="date" />
+                        <span asp-validation-for="Lecturer.JoinDate" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-check form-switch">
+                        <input asp-for="Lecturer.IsActive" class="form-check-input" type="checkbox" />
+                        <label class="form-check-label" asp-for="Lecturer.IsActive">Active</label>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-gradient">
+                        <i class="fas fa-save me-2"></i>Create Lecturer
+                    </button>
+                    <a asp-page="Index" class="btn btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

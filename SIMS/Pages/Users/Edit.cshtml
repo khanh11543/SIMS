@@ -1,0 +1,88 @@
+@page
+@model SIMS.Pages.Users.EditModel
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header">
+                    <h4>✏️ Edit User</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <input type="hidden" asp-for="User.Id" />
+                        <input type="hidden" asp-for="User.CreatedAt" />
+                        
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="User.Username" class="form-label">Username *</label>
+                            <input asp-for="User.Username" class="form-control" required />
+                            <span asp-validation-for="User.Username" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NewPassword" class="form-label">New Password</label>
+                            <input asp-for="NewPassword" type="password" class="form-control" />
+                            <small class="text-muted">Leave blank to keep current password</small>
+                            <span asp-validation-for="NewPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="User.Email" class="form-label">Email *</label>
+                            <input asp-for="User.Email" type="email" class="form-control" required />
+                            <span asp-validation-for="User.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="User.FullName" class="form-label">Full Name *</label>
+                            <input asp-for="User.FullName" class="form-control" required />
+                            <span asp-validation-for="User.FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="User.Role" class="form-label">Role *</label>
+                            <select asp-for="User.Role" class="form-select" required>
+                                <option value="">-- Select Role --</option>
+                                <option value="@SIMS.Models.Enums.UserRole.Admin">Admin</option>
+                                <option value="@SIMS.Models.Enums.UserRole.FacultyAdmin">Faculty Admin</option>
+                                <option value="@SIMS.Models.Enums.UserRole.Lecturer">Lecturer</option>
+                                <option value="@SIMS.Models.Enums.UserRole.Student">Student</option>
+                            </select>
+                            <span asp-validation-for="User.Role" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input asp-for="User.IsActive" class="form-check-input" type="checkbox" />
+                                <label asp-for="User.IsActive" class="form-check-label">Is Active</label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-page="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to List
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update User
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

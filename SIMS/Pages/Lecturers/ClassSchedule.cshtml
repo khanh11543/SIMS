@@ -1,0 +1,165 @@
+@page
+@model SIMS.Pages.Lecturers.ClassScheduleModel
+@{
+    ViewData["Title"] = "Class Schedule";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-calendar-alt me-2"></i>Class Schedule
+        </h2>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-2">Class</dt>
+                    <dd class="col-sm-10"><strong>@Model.Class.ClassCode</strong> - @Model.Class.ClassName</dd>
+
+                    <dt class="col-sm-2">Course</dt>
+                    <dd class="col-sm-10">
+                        @if (Model.Course != null)
+                        {
+                            <span>@Model.Course.CourseCode - @Model.Course.CourseName (@Model.Course.Credits credits)</span>
+                        }
+                    </dd>
+
+                    <dt class="col-sm-2">Semester</dt>
+                    <dd class="col-sm-10">@Model.Class.Semester @Model.Class.Year</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Schedules.Any())
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            No schedule slots have been set for this week.
+        </div>
+    }
+    else
+    {
+        var days = new[] { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+        var slots = new[] { 
+            (1, "Slot 1", "7:00-9:30"),
+            (2, "Slot 2", "10:00-11:30"),
+            (3, "Slot 3", "12:30-15:00"),
+            (4, "Slot 4", "15:15-17:45")
+        };
+        
+        var schedulesByDay = Model.Schedules
+            .GroupBy(s => s.DayOfWeek)
+            .ToDictionary(g => g.Key, g => g.OrderBy(s => s.TimeSlot).ToList());
+        
+        var totalMinutes = Model.Schedules.Sum(s => (s.EndTime - s.StartTime).TotalMinutes);
+        var totalHours = totalMinutes / 60.0;
+        
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-clock me-2"></i>Weekly Schedule
+                    </h5>
+                    <div class="btn-group">
+                        <a href="?id=@Model.Class.Id&weekStart=@Model.CurrentWeekStart.AddDays(-7).ToString("yyyy-MM-dd")" class="btn btn-sm btn-secondary">
+                            <i class="fas fa-chevron-left"></i> Previous Week
+                        </a>
+                        <a href="?id=@Model.Class.Id&weekStart=@DateTime.Today.ToString("yyyy-MM-dd")" class="btn btn-sm btn-secondary">
+                            <i class="fas fa-calendar-day"></i> This Week
+                        </a>
+                        <a href="?id=@Model.Class.Id&weekStart=@Model.CurrentWeekStart.AddDays(7).ToString("yyyy-MM-dd")" class="btn btn-sm btn-secondary">
+                            Next Week <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <small>
+                        <i class="fas fa-calendar me-1"></i>
+                        Week: @Model.CurrentWeekStart.ToString("MMM dd") - @Model.CurrentWeekEnd.ToString("MMM dd, yyyy")
+                    </small>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Total Weekly Hours:</strong> <span class="badge bg-primary">@totalHours.ToString("F1") hours</span>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered" style="table-layout: fixed;">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 8%;">Slot</th>
+                                @foreach (var day in days)
+                                {
+                                    <th class="text-center" style="width: 13%;">@day</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var slot in slots)
+                            {
+                                <tr>
+                                    <td class="text-center align-middle bg-light">
+                                        <strong>@slot.Item2</strong><br/>
+                                        <small class="text-muted">@slot.Item3</small>
+                                    </td>
+                                    @foreach (var day in days)
+                                    {
+                                        <td class="p-1">
+                                            @if (schedulesByDay.ContainsKey(day))
+                                            {
+                                                var daySchedules = schedulesByDay[day]
+                                                    .Where(s => (int)s.TimeSlot == slot.Item1)
+                                                    .ToList();
+                                                
+                                                @foreach (var schedule in daySchedules)
+                                                {
+                                                    var room = Model.Rooms.FirstOrDefault(r => r.Id == schedule.RoomId);
+                                                    
+                                                    <div class="schedule-slot p-2 mb-1 rounded" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; font-size: 0.85rem;">
+                                                        @if (Model.Course != null)
+                                                        {
+                                                            <div><strong>@Model.Course.CourseCode</strong></div>
+                                                            <div style="font-size: 0.75rem;">@Model.Class.ClassCode</div>
+                                                        }
+                                                        @if (room != null)
+                                                        {
+                                                            <div style="font-size: 0.7rem;">
+                                                                <i class="fas fa-door-open me-1"></i>@room.RoomCode
+                                                            </div>
+                                                        }
+                                                        @if (!string.IsNullOrEmpty(schedule.Notes))
+                                                        {
+                                                            <div style="font-size: 0.65rem; margin-top: 4px;">
+                                                                <i class="fas fa-sticky-note me-1"></i>@schedule.Notes
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                }
+                                            }
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-page="TakeAttendance" asp-route-id="@Model.Class.Id" class="btn btn-primary">
+            <i class="fas fa-clipboard-check me-2"></i>Take Attendance
+        </a>
+        <a asp-page="AttendanceReport" asp-route-id="@Model.Class.Id" class="btn btn-info">
+            <i class="fas fa-chart-bar me-2"></i>Attendance Report
+        </a>
+        <a asp-page="ClassStudents" asp-route-id="@Model.Class.Id" class="btn btn-success">
+            <i class="fas fa-users me-2"></i>View Students & Grades
+        </a>
+        <a asp-page="MyClasses" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to My Classes
+        </a>
+    </div>
+</div>

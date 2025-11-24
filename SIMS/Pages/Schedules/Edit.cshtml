@@ -1,0 +1,138 @@
+@page
+@model SIMS.Pages.Schedules.EditModel
+@{
+    ViewData["Title"] = "Edit Schedule";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-edit me-2"></i>Edit Schedule
+        </h2>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" asp-for="Schedule.Id" />
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Schedule.ClassId" class="form-label">Class</label>
+                        <select asp-for="Schedule.ClassId" class="form-select" id="classSelect">
+                            <option value="">-- Select Class --</option>
+                            @foreach (var cls in Model.Classes)
+                            {
+                                var course = Model.Courses.FirstOrDefault(c => c.Id == cls.CourseId);
+                                <option value="@cls.Id" data-course="@(course != null ? course.CourseCode + " - " + course.CourseName : "")">
+                                    @cls.ClassCode - @cls.ClassName
+                                </option>
+                            }
+                        </select>
+                        <span asp-validation-for="Schedule.ClassId" class="text-danger"></span>
+                        <small id="courseInfo" class="text-muted d-block mt-1"></small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Schedule.RoomId" class="form-label">Room</label>
+                        <select asp-for="Schedule.RoomId" class="form-select">
+                            <option value="">-- Select Room --</option>
+                            @foreach (var room in Model.Rooms)
+                            {
+                                <option value="@room.Id">@room.RoomCode - @room.RoomName (@room.Building)</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Schedule.RoomId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Schedule.DayOfWeek" class="form-label">Day of Week</label>
+                        <select asp-for="Schedule.DayOfWeek" class="form-select">
+                            <option value="">-- Select Day --</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                        <span asp-validation-for="Schedule.DayOfWeek" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Schedule.TimeSlot" class="form-label">Time Slot</label>
+                        <select asp-for="Schedule.TimeSlot" class="form-select">
+                            <option value="">-- Select Time Slot --</option>
+                            <option value="1">Slot 1 (7:00 - 9:30)</option>
+                            <option value="2">Slot 2 (10:00 - 11:30)</option>
+                            <option value="3">Slot 3 (12:30 - 15:00)</option>
+                            <option value="4">Slot 4 (15:15 - 17:45)</option>
+                        </select>
+                        <span asp-validation-for="Schedule.TimeSlot" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Schedule.StartDate" class="form-label">Semester Start Date</label>
+                        <input asp-for="Schedule.StartDate" class="form-control" type="date" />
+                        <span asp-validation-for="Schedule.StartDate" class="text-danger"></span>
+                        <small class="text-muted">First day of the semester</small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Schedule.EndDate" class="form-label">Semester End Date</label>
+                        <input asp-for="Schedule.EndDate" class="form-control" type="date" />
+                        <span asp-validation-for="Schedule.EndDate" class="text-danger"></span>
+                        <small class="text-muted">Last day of the semester</small>
+                    </div>
+                </div>
+
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @TempData["ErrorMessage"]
+                    </div>
+                }
+
+                <div class="mb-3">
+                    <label asp-for="Schedule.Notes" class="form-label">Notes</label>
+                    <textarea asp-for="Schedule.Notes" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Schedule.Notes" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-check form-switch">
+                        <input asp-for="Schedule.IsActive" class="form-check-input" type="checkbox" />
+                        <label class="form-check-label" asp-for="Schedule.IsActive"></label>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-gradient">
+                        <i class="fas fa-save me-2"></i>Update Schedule
+                    </button>
+                    <a asp-page="Index" class="btn btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        var classSelect = document.getElementById('classSelect');
+        var selectedOption = classSelect.options[classSelect.selectedIndex];
+        var courseInfo = selectedOption.getAttribute('data-course');
+        document.getElementById('courseInfo').textContent = courseInfo ? 'Course: ' + courseInfo : '';
+        
+        classSelect.addEventListener('change', function() {
+            var selectedOption = this.options[this.selectedIndex];
+            var courseInfo = selectedOption.getAttribute('data-course');
+            document.getElementById('courseInfo').textContent = courseInfo ? 'Course: ' + courseInfo : '';
+        });
+    </script>
+}

@@ -1,0 +1,82 @@
+@page
+@model SIMS.Pages.Courses.AvailableCoursesModel
+@{
+    ViewData["Title"] = "Available Courses";
+}
+
+<div class="page-header animate-fade-in-up">
+    <h1>📚 Available Courses</h1>
+    <p class="lead text-muted">Browse and enroll in courses</p>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row">
+    @foreach (var item in Model.AvailableCourses)
+    {
+        <div class="col-md-6 mb-4 animate-slide-in-left">
+            <div class="dashboard-card @(item.IsEnrolled ? "border-success" : "")">
+                <div class="card-header @(item.IsEnrolled ? "bg-gradient-success text-white" : "bg-gradient-primary text-white")">
+                    <h5 class="mb-0">
+                        @item.Course.CourseCode - @item.Course.CourseName
+                        @if (item.IsEnrolled)
+                        {
+                            <span class="badge bg-light text-success float-end">✅ Enrolled</span>
+                        }
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">@item.Course.Description</p>
+                    
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Credits</dt>
+                        <dd class="col-sm-8">@item.Course.Credits</dd>
+
+                        <dt class="col-sm-4">Faculty</dt>
+                        <dd class="col-sm-8">@item.FacultyName</dd>
+                    </dl>
+                </div>
+                <div class="card-footer">
+                    @if (item.IsEnrolled)
+                    {
+                        <button class="btn btn-secondary" disabled>Already Enrolled</button>
+                    }
+                    else
+                    {
+                        <form method="post" asp-page-handler="Enroll" class="d-inline">
+                            <input type="hidden" name="courseId" value="@item.Course.Id" />
+                            <button type="submit" class="btn btn-modern btn-gradient-primary" onclick="return confirm('Are you sure you want to enroll in this course?')">
+                                ✨ Enroll Now
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button class="btn btn-danger" disabled>Course Full</button>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.AvailableCourses.Any())
+{
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No courses available at this time.
+    </div>
+}

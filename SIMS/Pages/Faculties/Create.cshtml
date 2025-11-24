@@ -1,0 +1,80 @@
+@page
+@model SIMS.Pages.Faculties.CreateModel
+@{
+    ViewData["Title"] = "Create Faculty";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-plus me-2"></i>Create New Faculty
+        </h2>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="alert alert-info mb-3">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Auto-Generated:</strong>
+                <ul class="mb-0 mt-2">
+                    <li><strong>Faculty Code</strong> will be automatically generated (e.g., FAC001, FAC002, etc.)</li>
+                    <li><strong>User Account</strong> (FacultyAdmin role) will be created if email is provided, with username = email and default password = <code>123456</code></li>
+                </ul>
+            </div>
+            
+            <form method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Faculty.FacultyName" class="form-label">Faculty Name</label>
+                        <input asp-for="Faculty.FacultyName" class="form-control" placeholder="e.g., Computer Science" required />
+                        <span asp-validation-for="Faculty.FacultyName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Faculty.Description" class="form-label">Description</label>
+                    <textarea asp-for="Faculty.Description" class="form-control" rows="3" placeholder="Faculty description"></textarea>
+                    <span asp-validation-for="Faculty.Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Faculty.Dean" class="form-label">Dean Name</label>
+                        <input asp-for="Faculty.Dean" class="form-control" placeholder="Dean's full name" />
+                        <span asp-validation-for="Faculty.Dean" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Faculty.Email" class="form-label">Email</label>
+                        <input asp-for="Faculty.Email" class="form-control" type="email" placeholder="faculty@sims.edu" />
+                        <span asp-validation-for="Faculty.Email" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Faculty.Phone" class="form-label">Phone</label>
+                        <input asp-for="Faculty.Phone" class="form-control" placeholder="Phone number" />
+                        <span asp-validation-for="Faculty.Phone" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-check form-switch">
+                        <input asp-for="Faculty.IsActive" class="form-check-input" type="checkbox" />
+                        <label class="form-check-label" asp-for="Faculty.IsActive">Active</label>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-gradient">
+                        <i class="fas fa-save me-2"></i>Create Faculty
+                    </button>
+                    <a asp-page="Index" class="btn btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

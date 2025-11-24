@@ -1,0 +1,342 @@
+﻿@page
+@using SIMS.Helpers
+@using SIMS.Models.Enums
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+    var currentUser = SessionHelper.GetUser(HttpContext.Session);
+}
+
+<div class="welcome-hero animate-fade-in-up">
+    <h1>Welcome to SIMS</h1>
+    <p class="lead">Student Information Management System - Modern Dashboard 2025</p>
+    
+    @if (currentUser != null)
+    {
+        <div class="mt-5">
+            <h3>Hello, @currentUser.FullName!</h3>
+            <p>You are logged in as <strong>@currentUser.Role</strong></p>
+        </div>
+    }
+    else
+    {
+        <div class="mt-5">
+            <p>Please <a asp-page="/Account/Login" class="btn btn-primary">Login</a> to continue</p>
+        </div>
+    }
+</div>
+
+@if (currentUser?.Role == UserRole.Admin)
+{
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-4">📊 System Statistics</h2>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="stat-card stat-card-primary animate-slide-in-left">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3>@Model.TotalStudents</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="stat-card stat-card-success animate-slide-in-left" style="animation-delay: 0.1s">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-content">
+                        <h3>@Model.TotalCourses</h3>
+                        <p>Total Courses</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="stat-card stat-card-warning animate-slide-in-left" style="animation-delay: 0.2s">
+                    <div class="stat-icon">👨‍🏫</div>
+                    <div class="stat-content">
+                        <h3>@Model.TotalLecturers</h3>
+                        <p>Total Lecturers</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3">
+                <div class="stat-card stat-card-info animate-slide-in-left" style="animation-delay: 0.3s">
+                    <div class="stat-icon">🏫</div>
+                    <div class="stat-content">
+                        <h3>@Model.TotalClasses</h3>
+                        <p>Total Classes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4 mt-2">
+            <div class="col-12">
+                <div class="card dashboard-card animate-slide-in-left" style="animation-delay: 0.4s">
+                    <div class="card-header bg-gradient-gold text-white">
+                        <h5 class="mb-0">🏆 Top 5 Students by GPA</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Filter Form -->
+                        <form method="get" class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label for="SelectedSemester" class="form-label">Semester</label>
+                                <select asp-for="SelectedSemester" class="form-select" id="SelectedSemester" onchange="this.form.submit()">
+                                    <option value="">All Semesters</option>
+                                    @foreach (var semester in Model.AvailableSemesters)
+                                    {
+                                        <option value="@semester">@semester</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="SelectedYear" class="form-label">Year</label>
+                                <select asp-for="SelectedYear" class="form-select" id="SelectedYear" onchange="this.form.submit()">
+                                    <option value="">All Years</option>
+                                    @foreach (var year in Model.AvailableYears)
+                                    {
+                                        <option value="@year">@year</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">&nbsp;</label>
+                                <div>
+                                    <a asp-page="/Index" class="btn btn-secondary w-100">
+                                        <i class="fas fa-redo"></i> Reset Filter
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        @if (!string.IsNullOrEmpty(Model.SelectedSemester) || Model.SelectedYear.HasValue)
+                        {
+                            <div class="alert alert-info">
+                                <i class="fas fa-filter me-2"></i>
+                                Showing results for: 
+                                <strong>@(Model.SelectedSemester ?? "All Semesters")</strong>
+                                @if (Model.SelectedYear.HasValue)
+                                {
+                                    <strong>@Model.SelectedYear.Value</strong>
+                                }
+                                else
+                                {
+                                    <strong>All Years</strong>
+                                }
+                            </div>
+                        }
+                        
+                        @if (Model.TopStudents.Any())
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Rank</th>
+                                            <th>Student Code</th>
+                                            <th>Full Name</th>
+                                            <th>Major</th>
+                                            <th>GPA</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var student in Model.TopStudents)
+                                        {
+                                            <tr class="@(student.Rank <= 3 ? "table-warning" : "")">
+                                                <td>
+                                                    @if (student.Rank == 1)
+                                                    {
+                                                        <span class="badge bg-warning text-dark" style="font-size: 1.2rem;">🥇 #@student.Rank</span>
+                                                    }
+                                                    else if (student.Rank == 2)
+                                                    {
+                                                        <span class="badge bg-secondary" style="font-size: 1.2rem;">🥈 #@student.Rank</span>
+                                                    }
+                                                    else if (student.Rank == 3)
+                                                    {
+                                                        <span class="badge bg-danger" style="font-size: 1.2rem;">🥉 #@student.Rank</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-light text-dark">#@student.Rank</span>
+                                                    }
+                                                </td>
+                                                <td><strong>@student.StudentCode</strong></td>
+                                                <td>@student.FullName</td>
+                                                <td><span class="badge bg-info">@student.Major</span></td>
+                                                <td><strong class="text-success">@student.GPA.ToString("F2")</strong></td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info mb-0">
+                                <i class="fas fa-info-circle me-2"></i>No student grades available yet.
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .welcome-hero {
+        text-align: center;
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 20px;
+        margin: 30px auto;
+        max-width: 900px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .welcome-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .welcome-hero .lead {
+        font-size: 1.25rem;
+        opacity: 0.9;
+    }
+
+    .welcome-hero h3 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .welcome-hero p {
+        font-size: 1.1rem;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .animate-fade-in-up {
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-card .stat-icon {
+        font-size: 3rem;
+        opacity: 0.8;
+    }
+
+    .stat-card .stat-content h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .stat-card .stat-content p {
+        font-size: 1rem;
+        margin: 5px 0 0 0;
+        color: #6c757d;
+    }
+
+    .stat-card .stat-content small {
+        font-size: 0.85rem;
+    }
+
+    .stat-card-primary {
+        border-left: 5px solid #667eea;
+    }
+
+    .stat-card-success {
+        border-left: 5px solid #28a745;
+    }
+
+    .stat-card-warning {
+        border-left: 5px solid #ffc107;
+    }
+
+    .stat-card-info {
+        border-left: 5px solid #17a2b8;
+    }
+
+    .stat-card-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .stat-card-gradient .stat-content p,
+    .stat-card-gradient .stat-content small {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .stat-card-gradient-2 {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+    }
+
+    .stat-card-gradient-2 .stat-content p,
+    .stat-card-gradient-2 .stat-content small {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .stat-card-gradient-3 {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        color: white;
+    }
+
+    .stat-card-gradient-3 .stat-content p,
+    .stat-card-gradient-3 .stat-content small {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .bg-gradient-gold {
+        background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    }
+
+    @@keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .animate-slide-in-left {
+        animation: slideInLeft 0.6s ease-out;
+    }
+</style>

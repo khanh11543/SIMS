@@ -1,0 +1,223 @@
+@page
+@model SIMS.Pages.Students.MyProfileModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container">
+    <div class="page-header animate-fade-in-up">
+        <h1>👤 My Profile</h1>
+        <p class="lead text-muted">View your student information and courses</p>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    @if (Model.Student != null)
+    {
+        <div class="row">
+            <div class="col-md-6">
+                <div class="dashboard-card animate-slide-in-left">
+                    <div class="card-header bg-gradient-primary text-white">
+                        <h5 class="mb-0">Personal Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <dl class="row">
+                            <dt class="col-sm-4">Student Code</dt>
+                            <dd class="col-sm-8"><strong>@Model.Student.StudentCode</strong></dd>
+
+                            <dt class="col-sm-4">Full Name</dt>
+                            <dd class="col-sm-8">@Model.Student.FullName</dd>
+
+                            <dt class="col-sm-4">Date of Birth</dt>
+                            <dd class="col-sm-8">@Model.Student.DateOfBirth.ToString("dd/MM/yyyy")</dd>
+
+                            <dt class="col-sm-4">Email</dt>
+                            <dd class="col-sm-8">@Model.Student.Email</dd>
+
+                            <dt class="col-sm-4">Phone</dt>
+                            <dd class="col-sm-8">@Model.Student.Phone</dd>
+
+                            <dt class="col-sm-4">Address</dt>
+                            <dd class="col-sm-8">@Model.Student.Address</dd>
+
+                            <dt class="col-sm-4">Major</dt>
+                            <dd class="col-sm-8"><span class="badge bg-info">@Model.Student.Major</span></dd>
+
+                            <dt class="col-sm-4">GPA</dt>
+                            <dd class="col-sm-8"><strong class="text-primary">@(Model.Student.GPA > 0 ? Model.Student.GPA.ToString("F2") : "N/A")</strong></dd>
+
+                            <dt class="col-sm-4">Enrollment Date</dt>
+                            <dd class="col-sm-8">@Model.Student.EnrollmentDate.ToString("dd/MM/yyyy")</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="dashboard-card animate-slide-in-left" style="animation-delay: 0.1s">
+                    <div class="card-header bg-gradient-success text-white">
+                        <h5 class="mb-0">📚 My Classes & Grades</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.Enrollments.Any())
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-hover table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Course</th>
+                                            <th>Class</th>
+                                            <th>Lecturer</th>
+                                            <th>Grade</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.Enrollments)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <strong>@item.CourseCode</strong><br />
+                                                    <small class="text-muted">@item.CourseName</small>
+                                                </td>
+                                                <td>
+                                                    <span class="badge bg-primary">@item.ClassCode</span><br/>
+                                                    <small>@item.ClassName</small>
+                                                </td>
+                                                <td>
+                                                    <small>@item.LecturerName</small>
+                                                </td>
+                                                <td>
+                                                    @if (item.Enrollment.Grade.HasValue)
+                                                    {
+                                                        <strong>@item.Enrollment.Grade.Value.ToString("F1")</strong>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="text-muted">N/A</span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>You are not enrolled in any classes yet.
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header bg-warning">
+                        <h6 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Academic Summary</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <h4>@Model.Enrollments.Count</h4>
+                                <small class="text-muted">Total Classes</small>
+                            </div>
+                            <div class="col-6">
+                                <h4>@Model.Enrollments.Count(e => e.Enrollment.Status == SIMS.Models.Enums.EnrollmentStatus.Active)</h4>
+                                <small class="text-muted">Active Classes</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Schedule Section -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-calendar-week me-2"></i>My Weekly Schedule</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (Model.MySchedules.Any())
+                        {
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Day</th>
+                                            <th>Time</th>
+                                            <th>Course</th>
+                                            <th>Class</th>
+                                            <th>Room</th>
+                                            <th>Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var schedule in Model.MySchedules)
+                                        {
+                                            var enrollment = Model.Enrollments.FirstOrDefault(e => e.Enrollment.ClassId == schedule.ClassId);
+                                            var room = Model.Rooms.FirstOrDefault(r => r.Id == schedule.RoomId);
+
+                                            <tr>
+                                                <td>
+                                                    <span class="badge bg-primary">@schedule.DayOfWeek</span>
+                                                </td>
+                                                <td>
+                                                    <strong>@schedule.StartTime.ToString(@"hh\:mm")</strong> - @schedule.EndTime.ToString(@"hh\:mm")
+                                                </td>
+                                                <td>
+                                                    @if (enrollment != null)
+                                                    {
+                                                        <strong>@enrollment.CourseCode</strong><br />
+                                                        <small class="text-muted">@enrollment.CourseName</small>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    @if (enrollment != null)
+                                                    {
+                                                        <span class="badge bg-success">@enrollment.ClassCode</span>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    @if (room != null)
+                                                    {
+                                                        <strong>@room.RoomCode</strong><br />
+                                                        <small class="text-muted">@room.Building</small>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="text-muted">TBA</span>
+                                                    }
+                                                </td>
+                                                <td>
+                                                    <small>@(string.IsNullOrEmpty(schedule.Notes) ? "-" : schedule.Notes)</small>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>No schedule available. Your classes may not have scheduled time slots yet.
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <h4>Profile Not Found</h4>
+            <p>Your student profile could not be found. Please contact the administrator.</p>
+        </div>
+    }
+</div>
