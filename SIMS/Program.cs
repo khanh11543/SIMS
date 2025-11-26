@@ -1,8 +1,9 @@
-using SIMS.Helpers;
+﻿using SIMS.Helpers;
 using SIMS.Interfaces;
 using SIMS.Models;
 using SIMS.Repositories;
 using SIMS.Services;
+
 
 namespace SIMS
 {
@@ -89,7 +90,9 @@ namespace SIMS
             app.MapRazorPages();
 
             app.Run();
-        }
+            
+    }
 
     }
 }
+        

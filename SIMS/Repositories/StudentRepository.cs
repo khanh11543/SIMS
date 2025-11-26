@@ -12,7 +12,7 @@ namespace SIMS.Repositories
 
         public override async Task<Student?> GetByIdAsync(int id)
         {
-            return await Task.FromResult(_data.FirstOrDefault(s => s.Id == id));
+            return await Task.FromResult(_data.FirstOrDefault(s => s.Id == id && s.IsActive));
         }
 
         public override async Task<Student> UpdateAsync(Student entity)
@@ -42,12 +42,12 @@ namespace SIMS.Repositories
 
         public async Task<Student?> GetByStudentCodeAsync(string studentCode)
         {
-            return await Task.FromResult(_data.FirstOrDefault(s => s.StudentCode == studentCode));
+            return await Task.FromResult(_data.FirstOrDefault(s => s.StudentCode == studentCode && s.IsActive));
         }
 
         public async Task<Student?> GetByUserIdAsync(int userId)
         {
-            return await Task.FromResult(_data.FirstOrDefault(s => s.UserId == userId));
+            return await Task.FromResult(_data.FirstOrDefault(s => s.UserId == userId && s.IsActive));
         }
 
         public async Task<Student?> GetByEmailAsync(string email)

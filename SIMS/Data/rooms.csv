@@ -1,2 +1,3 @@
 Id,RoomCode,RoomName,Building,Capacity,RoomType,Equipment,IsActive
 1,101,Room191,Hall A,35,Hall,,True
+2,SE07202,F609,IT,0,Lab,ád,True

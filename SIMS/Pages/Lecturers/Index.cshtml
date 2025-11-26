@@ -4,77 +4,82 @@
     ViewData["Title"] = "Lecturers";
 }
 
-<div class="page-header animate-fade-in-up">
-    <h1>👨‍🏫 Lecturers Management</h1>
-    <p class="lead text-muted">Manage all lecturers</p>
-</div>
-
-<div class="mb-4">
-    <a asp-page="Create" class="btn btn-modern btn-gradient-primary">✨ Add New Lecturer</a>
-
-<div class="alert alert-info mt-3 mb-4">
-    <strong><i class="fas fa-info-circle"></i> Action Buttons:</strong>
-    <span class="ms-3">
-        <button class="btn btn-sm btn-info" disabled><i class="fas fa-eye"></i></button> View Details
-    </span>
-    <span class="ms-2">
-        <button class="btn btn-sm btn-warning" disabled><i class="fas fa-edit"></i></button> Edit
-    </span>
-    <span class="ms-2">
-        <button class="btn btn-sm btn-danger" disabled><i class="fas fa-trash"></i></button> Delete
-    </span>
-</div>
-</div>
-
-<table class="table table-modern animate-slide-in-left">
-    <thead>
-        <tr>
-            <th>Lecturer Code</th>
-            <th>Full Name</th>
-            <th>Email</th>
-            <th>Faculty</th>
-            <th>Degree</th>
-            <th>Specialization</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var lecturer in Model.Lecturers)
-        {
-            <tr>
-                <td><strong>@lecturer.LecturerCode</strong></td>
-                <td>@lecturer.FullName</td>
-                <td>@lecturer.Email</td>
-                <td>@(Model.FacultyNames.ContainsKey(lecturer.FacultyId) ? Model.FacultyNames[lecturer.FacultyId] : "N/A")</td>
-                <td><span class="badge bg-primary">@lecturer.Degree</span></td>
-                <td>@lecturer.Specialization</td>
-                <td>
-                    <span class="badge @(lecturer.IsActive ? "bg-success" : "bg-secondary")">
-                        @(lecturer.IsActive ? "Active" : "Inactive")
-                    </span>
-                </td>
-                <td>
-                    <div class="btn-group" role="group">
-                        <a asp-page="Details" asp-route-id="@lecturer.Id" class="btn btn-sm btn-info" title="Details">
-                            <i class="fas fa-eye"></i>
-                        </a>
-                        <a asp-page="Edit" asp-route-id="@lecturer.Id" class="btn btn-sm btn-warning" title="Edit">
-                            <i class="fas fa-edit"></i>
-                        </a>
-                        <a asp-page="Delete" asp-route-id="@lecturer.Id" class="btn btn-sm btn-danger" title="Delete">
-                            <i class="fas fa-trash"></i>
-                        </a>
-                    </div>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-@if (!Model.Lecturers.Any())
-{
-    <div class="alert alert-info">
-        No lecturers found. Click "Add New Lecturer" to create one.
+<div class="container-fluid mt-4">
+    <div class="page-header animate-fade-in-up">
+        <h1><i class="fas fa-chalkboard-teacher me-2"></i>Lecturers Management</h1>
+        <p class="lead text-muted">Manage all lecturers in the system</p>
     </div>
-}
+
+    <div class="mb-4">
+        <a asp-page="Create" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Add New Lecturer
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th><i class="fas fa-hashtag me-1"></i>Lecturer Code</th>
+                            <th><i class="fas fa-user me-1"></i>Full Name</th>
+                            <th><i class="fas fa-envelope me-1"></i>Email</th>
+                            <th><i class="fas fa-building me-1"></i>Faculty</th>
+                            <th><i class="fas fa-graduation-cap me-1"></i>Degree</th>
+                            <th><i class="fas fa-book me-1"></i>Specialization</th>
+                            <th><i class="fas fa-toggle-on me-1"></i>Status</th>
+                            <th class="text-center"><i class="fas fa-cog me-1"></i>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var lecturer in Model.Lecturers)
+                        {
+                            <tr>
+                                <td><strong class="text-primary">@lecturer.LecturerCode</strong></td>
+                                <td>@lecturer.FullName</td>
+                                <td>@lecturer.Email</td>
+                                <td>@(Model.FacultyNames.ContainsKey(lecturer.FacultyId) ? Model.FacultyNames[lecturer.FacultyId] : "N/A")</td>
+                                <td><span class="badge bg-primary">@(lecturer.Degree ?? "N/A")</span></td>
+                                <td>@(lecturer.Specialization ?? "N/A")</td>
+                                <td>
+                                    <span class="badge @(lecturer.IsActive ? "bg-success" : "bg-secondary")">
+                                        @(lecturer.IsActive ? "Active" : "Inactive")
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a asp-page="Details" asp-route-id="@lecturer.Id" class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye me-1"></i>Details
+                                        </a>
+                                        <a asp-page="Edit" asp-route-id="@lecturer.Id" class="btn btn-sm btn-warning">
+                                            <i class="fas fa-edit me-1"></i>Edit
+                                        </a>
+                                        <a asp-page="Delete" asp-route-id="@lecturer.Id" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash me-1"></i>Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (!Model.Lecturers.Any())
+            {
+                <div class="alert alert-info mb-0">
+                    <i class="fas fa-info-circle me-2"></i>No lecturers found. Click "Add New Lecturer" to create one.
+                </div>
+            }
+        </div>
+    </div>
+</div>

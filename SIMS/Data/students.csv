@@ -4,3 +4,4 @@ Id,StudentCode,FullName,UserId,DateOfBirth,Email,Phone,Address,Major,EnrollmentD
 3,SV003,Hồ Khánh,4,01/12/2005 00:00:00,hkhanh@gmail.com,0915232333,Đăk Nông,SE,11/25/2025 14:05:01,0,True
 4,SV004,Viết Phúc,5,01/23/2005 00:00:00,vphuc@gmail.com,0915232444,Đăk Nông,CE,11/25/2025 14:06:21,0,True
 5,SV005,Thanh Chương,6,10/17/2003 00:00:00,tchuong@gmail.com,0915232555,Ninh Thuận,SE,11/25/2025 14:07:18,0,True
+6,SV006,Đỗ Ngọc Vinh,9,01/01/0001 00:00:00,Vinh@gmail.com,0151558462,daknong,Kĩ thuật phân mềm,11/25/2025 16:08:34,0,False

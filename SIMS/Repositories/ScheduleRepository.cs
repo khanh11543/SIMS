@@ -17,6 +17,21 @@ namespace SIMS.Repositories
             return schedules.FirstOrDefault(s => s.Id == id);
         }
 
+        public override async Task<Schedule> UpdateAsync(Schedule entity)
+        {
+            var existingSchedule = await GetByIdAsync(entity.Id);
+            if (existingSchedule != null)
+            {
+                var index = _data.IndexOf(existingSchedule);
+                if (index >= 0)
+                {
+                    _data[index] = entity;
+                }
+            }
+            await SaveAsync();
+            return entity;
+        }
+
         public override async Task<bool> DeleteAsync(int id)
         {
             var schedule = await GetByIdAsync(id);

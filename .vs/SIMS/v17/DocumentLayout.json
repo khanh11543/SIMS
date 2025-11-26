@@ -1,0 +1,173 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\SIMS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{45EBE400-E859-4A47-9F9F-F86742B9697D}|SIMS\\SIMS.csproj|c:\\sims\\sims\\repositories\\studentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{45EBE400-E859-4A47-9F9F-F86742B9697D}|SIMS\\SIMS.csproj|solutionrelative:sims\\repositories\\studentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|c:\\sims\\integration test\\studentanduserserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|solutionrelative:integration test\\studentanduserserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|c:\\sims\\integration test\\authserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|solutionrelative:integration test\\authserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|c:\\sims\\integration test\\integration test.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|solutionrelative:integration test\\integration test.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|c:\\sims\\integration test\\attendanceserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|solutionrelative:integration test\\attendanceserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|c:\\sims\\integration test\\classandcourseserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|solutionrelative:integration test\\classandcourseserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|c:\\sims\\integration test\\enrollmentandfacultyserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|solutionrelative:integration test\\enrollmentandfacultyserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|c:\\sims\\integration test\\gradeandlecturerserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|solutionrelative:integration test\\gradeandlecturerserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|c:\\sims\\integration test\\roomandscheduleserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{685DBFB1-A2BB-444F-A23F-B51FB469D119}|Integration Test\\Integration Test.csproj|solutionrelative:integration test\\roomandscheduleserviceintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "StudentRepository.cs",
+              "DocumentMoniker": "C:\\SIMS\\SIMS\\Repositories\\StudentRepository.cs",
+              "RelativeDocumentMoniker": "SIMS\\Repositories\\StudentRepository.cs",
+              "ToolTip": "C:\\SIMS\\SIMS\\Repositories\\StudentRepository.cs",
+              "RelativeToolTip": "SIMS\\Repositories\\StudentRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T17:47:46.5Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StudentAndUserServiceIntegrationTests.cs",
+              "DocumentMoniker": "C:\\SIMS\\Integration Test\\StudentAndUserServiceIntegrationTests.cs",
+              "RelativeDocumentMoniker": "Integration Test\\StudentAndUserServiceIntegrationTests.cs",
+              "ToolTip": "C:\\SIMS\\Integration Test\\StudentAndUserServiceIntegrationTests.cs",
+              "RelativeToolTip": "Integration Test\\StudentAndUserServiceIntegrationTests.cs",
+              "ViewState": "AgIAACkAAAAAAAAAAAAYwDMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T17:46:06.126Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "RoomAndScheduleServiceIntegrationTests.cs",
+              "DocumentMoniker": "C:\\SIMS\\Integration Test\\RoomAndScheduleServiceIntegrationTests.cs",
+              "RelativeDocumentMoniker": "Integration Test\\RoomAndScheduleServiceIntegrationTests.cs",
+              "ToolTip": "C:\\SIMS\\Integration Test\\RoomAndScheduleServiceIntegrationTests.cs",
+              "RelativeToolTip": "Integration Test\\RoomAndScheduleServiceIntegrationTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T17:45:02.796Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "GradeAndLecturerServiceIntegrationTests.cs",
+              "DocumentMoniker": "C:\\SIMS\\Integration Test\\GradeAndLecturerServiceIntegrationTests.cs",
+              "RelativeDocumentMoniker": "Integration Test\\GradeAndLecturerServiceIntegrationTests.cs",
+              "ToolTip": "C:\\SIMS\\Integration Test\\GradeAndLecturerServiceIntegrationTests.cs",
+              "RelativeToolTip": "Integration Test\\GradeAndLecturerServiceIntegrationTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T17:43:31.86Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EnrollmentAndFacultyServiceIntegrationTests.cs",
+              "DocumentMoniker": "C:\\SIMS\\Integration Test\\EnrollmentAndFacultyServiceIntegrationTests.cs",
+              "RelativeDocumentMoniker": "Integration Test\\EnrollmentAndFacultyServiceIntegrationTests.cs",
+              "ToolTip": "C:\\SIMS\\Integration Test\\EnrollmentAndFacultyServiceIntegrationTests.cs",
+              "RelativeToolTip": "Integration Test\\EnrollmentAndFacultyServiceIntegrationTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAOoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T17:41:56.717Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ClassAndCourseServiceIntegrationTests.cs",
+              "DocumentMoniker": "C:\\SIMS\\Integration Test\\ClassAndCourseServiceIntegrationTests.cs",
+              "RelativeDocumentMoniker": "Integration Test\\ClassAndCourseServiceIntegrationTests.cs",
+              "ToolTip": "C:\\SIMS\\Integration Test\\ClassAndCourseServiceIntegrationTests.cs",
+              "RelativeToolTip": "Integration Test\\ClassAndCourseServiceIntegrationTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T17:40:51.146Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AuthServiceIntegrationTests.cs",
+              "DocumentMoniker": "C:\\SIMS\\Integration Test\\AuthServiceIntegrationTests.cs",
+              "RelativeDocumentMoniker": "Integration Test\\AuthServiceIntegrationTests.cs",
+              "ToolTip": "C:\\SIMS\\Integration Test\\AuthServiceIntegrationTests.cs",
+              "RelativeToolTip": "Integration Test\\AuthServiceIntegrationTests.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T17:39:31.532Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Integration Test",
+              "DocumentMoniker": "C:\\SIMS\\Integration Test\\Integration Test.csproj",
+              "RelativeDocumentMoniker": "Integration Test\\Integration Test.csproj",
+              "ToolTip": "C:\\SIMS\\Integration Test\\Integration Test.csproj",
+              "RelativeToolTip": "Integration Test\\Integration Test.csproj",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABAAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-26T17:35:10.306Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AttendanceServiceIntegrationTests.cs",
+              "DocumentMoniker": "C:\\SIMS\\Integration Test\\AttendanceServiceIntegrationTests.cs",
+              "RelativeDocumentMoniker": "Integration Test\\AttendanceServiceIntegrationTests.cs",
+              "ToolTip": "C:\\SIMS\\Integration Test\\AttendanceServiceIntegrationTests.cs",
+              "RelativeToolTip": "Integration Test\\AttendanceServiceIntegrationTests.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAswDoAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-26T17:34:28.654Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

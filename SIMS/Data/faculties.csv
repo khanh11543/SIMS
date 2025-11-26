@@ -1,2 +1,3 @@
 Id,FacultyCode,FacultyName,Description,Dean,Email,Phone,IsActive,CreatedAt
 1,FAC001,Software Engineer,Software Engineer,Giang,giang@gmail.com,0915232666,True,11/25/2025 14:32:07
+2,FAC002,software engineering,"An toàn thông tin, Công nghệ ô tô số, Kỹ thuật phần mềm, Chuyển đổi số, Thiết kế mỹ thuật số, Thiết kế vi mạch bán dẫn, Trí tuệ nhân tạo",Quang,quang@gmail.com,0901495313,True,11/25/2025 16:12:29

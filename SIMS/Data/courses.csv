@@ -1,3 +1,4 @@
 Id,CourseCode,CourseName,Description,Credits,FacultyId,IsActive
 1,MAE101,Mathematics for Engineering,Mathematics for Engineering,3,1,True
 2,DBI202,Introduction to Databases,Introduction to Databases,3,1,True
+3,FA001,Mathematics for Engineering,"An toàn thông tin, Công nghệ ô tô số, Kỹ thuật phần mềm, Chuyển đổi số, Thiết kế mỹ thuật số, Thiết kế vi mạch bán dẫn, Trí tuệ nhân tạo",5,2,True

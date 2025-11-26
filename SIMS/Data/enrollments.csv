@@ -2,4 +2,6 @@ Id,StudentId,CourseId,ClassId,EnrollmentDate,Status,Grade,Semester,Year
 1,1,1,1,11/25/2025 14:43:32,Active,,Fall,2025
 2,2,1,1,11/25/2025 14:43:32,Active,,Fall,2025
 3,4,2,2,11/24/2025 14:49:49,Active,,Spring,2025
-4,5,2,2,11/24/2025 14:49:49,Active,,Spring,2025
+5,3,3,3,11/25/2025 16:20:00,Active,,Fall,2025
+7,3,1,2,11/25/2025 23:45:41,Active,,Spring,2025
+8,5,1,2,11/25/2025 23:45:41,Active,,Spring,2025

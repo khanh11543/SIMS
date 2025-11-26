@@ -5,71 +5,62 @@
 }
 
 <div class="container-fluid mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>👥 User Management</h2>
+    <div class="page-header animate-fade-in-up">
+        <h1><i class="fas fa-users me-2"></i>User Management</h1>
+        <p class="lead text-muted">Manage all users in the system</p>
+    </div>
+
+    <div class="mb-4">
         <a asp-page="Create" class="btn btn-primary">
-            <i class="fas fa-plus"></i> Add New User
+            <i class="fas fa-plus me-2"></i>Add New User
         </a>
     </div>
 
     @if (!string.IsNullOrEmpty(Model.Message))
     {
-        <div class="alert alert-info alert-dismissible fade show" role="alert">
-            @Model.Message
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>@Model.Message
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     }
 
-    <div class="alert alert-info">
-        <strong><i class="fas fa-info-circle"></i> Action Buttons:</strong>
-        <span class="ms-3">
-            <button class="btn btn-sm btn-info" disabled><i class="fas fa-eye"></i></button> View Details
-        </span>
-        <span class="ms-2">
-            <button class="btn btn-sm btn-warning" disabled><i class="fas fa-edit"></i></button> Edit
-        </span>
-        <span class="ms-2">
-            <button class="btn btn-sm btn-danger" disabled><i class="fas fa-user-slash"></i></button> Deactivate
-        </span>
-        <span class="ms-2">
-            <button class="btn btn-sm btn-success" disabled><i class="fas fa-user-check"></i></button> Restore
-        </span>
-    </div>
-
-    <div class="card">
-        <div class="card-header">
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
             <form method="get" class="d-flex align-items-center">
                 <div class="form-check form-switch">
                     <input class="form-check-input" type="checkbox" id="ShowInactive" name="ShowInactive" 
                            value="true" @(Model.ShowInactive ? "checked" : "") onchange="this.form.submit()">
-                    <label class="form-check-label" for="ShowInactive">
-                        Show Inactive Users
+                    <label class="form-check-label fw-bold" for="ShowInactive">
+                        <i class="fas fa-eye-slash me-1"></i>Show Inactive Users
                     </label>
                 </div>
             </form>
         </div>
+    </div>
+
+    <div class="card shadow-sm">
         <div class="card-body">
             @if (Model.Users.Any())
             {
                 <div class="table-responsive">
-                    <table class="table table-hover">
-                        <thead>
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
                             <tr>
-                                <th>ID</th>
-                                <th>Username</th>
-                                <th>Full Name</th>
-                                <th>Email</th>
-                                <th>Role</th>
-                                <th>Status</th>
-                                <th>Created At</th>
-                                <th>Actions</th>
+                                <th><i class="fas fa-hashtag me-1"></i>ID</th>
+                                <th><i class="fas fa-user me-1"></i>Username</th>
+                                <th><i class="fas fa-id-card me-1"></i>Full Name</th>
+                                <th><i class="fas fa-envelope me-1"></i>Email</th>
+                                <th><i class="fas fa-user-tag me-1"></i>Role</th>
+                                <th><i class="fas fa-toggle-on me-1"></i>Status</th>
+                                <th><i class="fas fa-calendar me-1"></i>Created At</th>
+                                <th class="text-center"><i class="fas fa-cog me-1"></i>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var user in Model.Users)
                             {
                                 <tr class="@(!user.IsActive ? "table-secondary" : "")">
-                                    <td>@user.Id</td>
+                                    <td><strong class="text-primary">@user.Id</strong></td>
                                     <td><strong>@user.Username</strong></td>
                                     <td>@user.FullName</td>
                                     <td>@user.Email</td>
@@ -80,7 +71,7 @@
                                                 <span class="badge bg-danger">Admin</span>
                                                 break;
                                             case SIMS.Models.Enums.UserRole.FacultyAdmin:
-                                                <span class="badge bg-warning">Faculty Admin</span>
+                                                <span class="badge bg-warning text-dark">Faculty Admin</span>
                                                 break;
                                             case SIMS.Models.Enums.UserRole.Lecturer:
                                                 <span class="badge bg-info">Lecturer</span>
@@ -100,28 +91,28 @@
                                             <span class="badge bg-secondary">Inactive</span>
                                         }
                                     </td>
-                                    <td>@user.CreatedAt.ToString("MM/dd/yyyy")</td>
+                                    <td>@user.CreatedAt.ToString("dd/MM/yyyy")</td>
                                     <td>
                                         <div class="btn-group" role="group">
-                                            <a asp-page="Details" asp-route-id="@user.Id" class="btn btn-sm btn-info" title="Details">
-                                                <i class="fas fa-eye"></i>
+                                            <a asp-page="Details" asp-route-id="@user.Id" class="btn btn-sm btn-info">
+                                                <i class="fas fa-eye me-1"></i>Details
                                             </a>
                                             @if (user.IsActive)
                                             {
-                                                <a asp-page="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-warning" title="Edit">
-                                                    <i class="fas fa-edit"></i>
+                                                <a asp-page="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-warning">
+                                                    <i class="fas fa-edit me-1"></i>Edit
                                                 </a>
-                                                <button type="button" class="btn btn-sm btn-danger" title="Deactivate"
+                                                <button type="button" class="btn btn-sm btn-danger"
                                                         onclick="if(confirm('Are you sure you want to deactivate this user?')) { document.getElementById('deleteForm@(user.Id)').submit(); }">
-                                                    <i class="fas fa-user-slash"></i>
+                                                    <i class="fas fa-user-slash me-1"></i>Deactivate
                                                 </button>
                                                 <form id="deleteForm@(user.Id)" method="post" asp-page-handler="Delete" asp-route-id="@user.Id" style="display:none;"></form>
                                             }
                                             else
                                             {
-                                                <button type="button" class="btn btn-sm btn-success" title="Restore"
+                                                <button type="button" class="btn btn-sm btn-success"
                                                         onclick="document.getElementById('restoreForm@(user.Id)').submit();">
-                                                    <i class="fas fa-user-check"></i>
+                                                    <i class="fas fa-user-check me-1"></i>Restore
                                                 </button>
                                                 <form id="restoreForm@(user.Id)" method="post" asp-page-handler="Restore" asp-route-id="@user.Id" style="display:none;"></form>
                                             }
@@ -136,7 +127,7 @@
             else
             {
                 <div class="alert alert-info mb-0">
-                    <i class="fas fa-info-circle"></i> No users found.
+                    <i class="fas fa-info-circle me-2"></i>No users found.
                 </div>
             }
         </div>

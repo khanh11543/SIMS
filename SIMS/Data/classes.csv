@@ -1,3 +1,4 @@
 Id,ClassCode,ClassName,CourseId,LecturerId,MaxStudents,CurrentStudents,Semester,Year,IsActive,Notes
 1,SE1980,MAE101,1,1,35,2,Fall,2025,True,
-2,SE1878,DBI202,2,1,40,2,Spring,2025,True,
+2,SE1878,DBI202,2,1,40,3,Spring,2025,True,
+3,PRM12,Programing-ClassB,3,2,40,1,Fall,2025,True,á

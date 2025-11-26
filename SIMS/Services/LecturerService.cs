@@ -71,6 +71,7 @@ namespace SIMS.Services
             catch (Exception)
             {
                 // User creation failed, but lecturer is already created
+                lecturer.UserId = 0;
             }
 
             return true;

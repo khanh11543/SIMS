@@ -7,78 +7,112 @@
 <div class="container-fluid mt-4">
     <div class="mb-4">
         <h2>
-            <i class="fas fa-info-circle me-2"></i>Lecturer Details
+            <i class="fas fa-user-tie me-2"></i>Lecturer Details
         </h2>
     </div>
 
     <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0"><i class="fas fa-id-card me-2"></i>@Model.Lecturer.FullName</h5>
+        </div>
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Lecturer Code</label>
-                    <p>@Model.Lecturer.LecturerCode</p>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-hashtag me-1"></i>Lecturer Code
+                    </label>
+                    <p class="fs-5">@Model.Lecturer.LecturerCode</p>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Full Name</label>
-                    <p>@Model.Lecturer.FullName</p>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-user me-1"></i>Full Name
+                    </label>
+                    <p class="fs-5">@Model.Lecturer.FullName</p>
                 </div>
             </div>
 
+            <hr class="my-4" />
+
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Date of Birth</label>
-                    <p>@Model.Lecturer.DateOfBirth.ToString("yyyy-MM-dd")</p>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-birthday-cake me-1"></i>Date of Birth
+                    </label>
+                    <p>@Model.Lecturer.DateOfBirth.ToString("dd/MM/yyyy")</p>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Email</label>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-envelope me-1"></i>Email
+                    </label>
                     <p>@Model.Lecturer.Email</p>
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Phone</label>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-phone me-1"></i>Phone
+                    </label>
                     <p>@(Model.Lecturer.Phone ?? "N/A")</p>
                 </div>
                 <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Faculty</label>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-building me-1"></i>Faculty
+                    </label>
                     <p>@(Model.Faculty?.FacultyName ?? "N/A")</p>
                 </div>
             </div>
 
+            <hr class="my-4" />
+
             <div class="mb-3">
-                <label class="form-label fw-bold">Address</label>
+                <label class="form-label fw-bold text-muted">
+                    <i class="fas fa-map-marker-alt me-1"></i>Address
+                </label>
                 <p>@(Model.Lecturer.Address ?? "N/A")</p>
             </div>
 
+            <hr class="my-4" />
+
             <div class="row">
                 <div class="col-md-4 mb-3">
-                    <label class="form-label fw-bold">Degree</label>
-                    <p>@(Model.Lecturer.Degree ?? "N/A")</p>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-graduation-cap me-1"></i>Degree
+                    </label>
+                    <p><span class="badge bg-primary fs-6">@(Model.Lecturer.Degree ?? "N/A")</span></p>
                 </div>
                 <div class="col-md-4 mb-3">
-                    <label class="form-label fw-bold">Specialization</label>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-book me-1"></i>Specialization
+                    </label>
                     <p>@(Model.Lecturer.Specialization ?? "N/A")</p>
                 </div>
                 <div class="col-md-4 mb-3">
-                    <label class="form-label fw-bold">Join Date</label>
-                    <p>@Model.Lecturer.JoinDate.ToString("yyyy-MM-dd")</p>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-calendar-check me-1"></i>Join Date
+                    </label>
+                    <p>@Model.Lecturer.JoinDate.ToString("dd/MM/yyyy")</p>
                 </div>
             </div>
 
+            <hr class="my-4" />
+
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Status</label>
+                    <label class="form-label fw-bold text-muted">
+                        <i class="fas fa-toggle-on me-1"></i>Status
+                    </label>
                     <p>
-                        <span class="badge @(Model.Lecturer.IsActive ? "bg-success" : "bg-secondary")">
+                        <span class="badge @(Model.Lecturer.IsActive ? "bg-success" : "bg-secondary") fs-6">
                             @(Model.Lecturer.IsActive ? "Active" : "Inactive")
                         </span>
                     </p>
                 </div>
             </div>
-
-            <div class="mt-4">
-                <a asp-page="Edit" asp-route-id="@Model.Lecturer.Id" class="btn btn-gradient">
+        </div>
+        <div class="card-footer bg-light">
+            <div class="d-flex gap-2">
+                <a asp-page="Edit" asp-route-id="@Model.Lecturer.Id" class="btn btn-warning">
                     <i class="fas fa-edit me-2"></i>Edit
                 </a>
                 <a asp-page="Index" class="btn btn-secondary">

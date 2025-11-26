@@ -1,0 +1,117 @@
+@page
+@model SIMS.Pages.Enrollments.EditModel
+@{
+    ViewData["Title"] = "Edit Enrollment";
+}
+
+<div class="container-fluid mt-4">
+    <div class="mb-4">
+        <h2>
+            <i class="fas fa-edit me-2"></i>Edit Enrollment
+        </h2>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>@Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" asp-for="Enrollment.Id" />
+                <input type="hidden" asp-for="Enrollment.StudentId" />
+                <input type="hidden" asp-for="Enrollment.EnrollmentDate" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Student</label>
+                        <input type="text" class="form-control" value="@Model.StudentName" readonly />
+                        <small class="text-muted">Student cannot be changed</small>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Course</label>
+                        <input type="text" class="form-control" value="@Model.CourseName" readonly />
+                        <small class="text-muted">Course cannot be changed</small>
+                        <input type="hidden" asp-for="Enrollment.CourseId" />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Enrollment.ClassId" class="form-label fw-bold">
+                            Class <span class="text-danger">*</span>
+                        </label>
+                        <select asp-for="Enrollment.ClassId" asp-items="Model.Classes" class="form-select" required>
+                            <option value="">-- Select Class --</option>
+                        </select>
+                        <span asp-validation-for="Enrollment.ClassId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Enrollment.Status" class="form-label fw-bold">
+                            Status <span class="text-danger">*</span>
+                        </label>
+                        <select asp-for="Enrollment.Status" class="form-select" required>
+                            <option value="">-- Select Status --</option>
+                            <option value="0">Pending</option>
+                            <option value="1">Active</option>
+                            <option value="2">Completed</option>
+                            <option value="3">Dropped</option>
+                        </select>
+                        <span asp-validation-for="Enrollment.Status" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Enrollment.Semester" class="form-label fw-bold">
+                            Semester <span class="text-danger">*</span>
+                        </label>
+                        <select asp-for="Enrollment.Semester" class="form-select" required>
+                            <option value="">-- Select Semester --</option>
+                            <option value="Fall">Fall</option>
+                            <option value="Spring">Spring</option>
+                            <option value="Summer">Summer</option>
+                        </select>
+                        <span asp-validation-for="Enrollment.Semester" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Enrollment.Year" class="form-label fw-bold">
+                            Year <span class="text-danger">*</span>
+                        </label>
+                        <input asp-for="Enrollment.Year" type="number" min="2020" max="2030" class="form-control" required />
+                        <span asp-validation-for="Enrollment.Year" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Enrollment.Grade" class="form-label fw-bold">
+                            Grade
+                        </label>
+                        <input asp-for="Enrollment.Grade" type="number" min="0" max="10" step="0.01" class="form-control" placeholder="0.00 - 10.00" />
+                        <span asp-validation-for="Enrollment.Grade" class="text-danger"></span>
+                        <small class="text-muted">Leave empty if not graded yet</small>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Save Changes
+                    </button>
+                    <a asp-page="Index" class="btn btn-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

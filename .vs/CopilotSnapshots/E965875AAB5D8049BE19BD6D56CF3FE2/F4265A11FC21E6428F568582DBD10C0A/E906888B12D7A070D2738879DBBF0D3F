@@ -1,0 +1,160 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Threading.Tasks;
+using SIMS.Interfaces;
+using SIMS.Models;
+using SIMS.Repositories;
+using SIMS.Services;
+using Xunit;
+
+namespace SIMS.IntegrationTests
+{
+ // Simple JSON file data access used only for tests to avoid depending on production CSV format.
+ internal class FileJsonDataAccess<T> : ICsvDataAccess<T> where T : class
+ {
+ public async Task<List<T>> ReadAsync(string filePath)
+ {
+ if (!File.Exists(filePath)) return new List<T>();
+ var text = await File.ReadAllTextAsync(filePath);
+ if (string.IsNullOrWhiteSpace(text)) return new List<T>();
+ return JsonSerializer.Deserialize<List<T>>(text, new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new List<T>();
+ }
+
+ public async Task WriteAsync(string filePath, List<T> data)
+ {
+ var dir = Path.GetDirectoryName(filePath);
+ if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir)) Directory.CreateDirectory(dir);
+ var text = JsonSerializer.Serialize(data);
+ await File.WriteAllTextAsync(filePath, text);
+ }
+ }
+
+ // Test-specific attendance repository that allows specifying file path
+ internal class TestAttendanceRepository : CsvRepository<Attendance>
+ {
+ public TestAttendanceRepository(ICsvDataAccess<Attendance> csvDataAccess, string filePath)
+ : base(csvDataAccess, filePath)
+ {
+ }
+
+ public override async Task<Attendance?> GetByIdAsync(int id)
+ {
+ return await Task.FromResult(_data.FirstOrDefault(a => a.Id == id));
+ }
+
+ public override async Task<bool> DeleteAsync(int id)
+ {
+ var entity = _data.FirstOrDefault(a => a.Id == id);
+ if (entity != null)
+ {
+ _data.Remove(entity);
+ await SaveAsync();
+ return true;
+ }
+ return false;
+ }
+
+ public override async Task<Attendance> UpdateAsync(Attendance entity)
+ {
+ var existing = _data.FirstOrDefault(a => a.Id == entity.Id);
+ if (existing != null)
+ {
+ var index = _data.IndexOf(existing);
+ _data[index] = entity;
+ await SaveAsync();
+ }
+ return entity;
+ }
+ }
+
+ public class AttendanceServiceIntegrationTests : IDisposable
+ {
+ private readonly string _tempDir;
+ private readonly string _filePath;
+
+ public AttendanceServiceIntegrationTests()
+ {
+ _tempDir = Path.Combine(Path.GetTempPath(), "SIMS_AttendanceTests", Guid.NewGuid().ToString("N"));
+ _filePath = Path.Combine(_tempDir, "attendances_test.json");
+ }
+
+ public void Dispose()
+ {
+ try
+ {
+ if (Directory.Exists(_tempDir)) Directory.Delete(_tempDir, true);
+ }
+ catch { }
+ }
+
+ [Fact]
+ public async Task AttendanceService_EndToEnd_CreateUpdateBulkDelete_Report_Works()
+ {
+ var dataAccess = new FileJsonDataAccess<Attendance>();
+ var repo = new TestAttendanceRepository(dataAccess, _filePath);
+ var service = new AttendanceService(repo);
+
+ // Start clean
+ Assert.False(File.Exists(_filePath));
+ var initial = (await service.GetAllAsync()).ToList();
+ Assert.Empty(initial);
+
+ // Create1
+ var a1 = new Attendance { ClassId =1, StudentId =10, Date = new DateTime(2025,1,1), ScheduleId =1, Status = AttendanceStatus.Present, CreatedBy =5 };
+ var created1 = await service.CreateAsync(a1);
+ Assert.Equal(1, created1.Id);
+ Assert.Equal(5, created1.CreatedBy);
+ Assert.True(File.Exists(_filePath));
+
+ // Create2
+ var a2 = new Attendance { ClassId =1, StudentId =11, Date = new DateTime(2025,1,1), ScheduleId =1, Status = AttendanceStatus.Absent, CreatedBy =5 };
+ var created2 = await service.CreateAsync(a2);
+ Assert.Equal(2, created2.Id);
+
+ // GetByClassId
+ var byClass = (await service.GetByClassIdAsync(1)).ToList();
+ Assert.Equal(2, byClass.Count);
+
+ // GetByStudentId
+ var byStudent = (await service.GetByStudentIdAsync(10)).ToList();
+ Assert.Single(byStudent);
+
+ // Update
+ created1.Status = AttendanceStatus.Late;
+ var updated = await service.UpdateAsync(created1);
+ Assert.Equal(AttendanceStatus.Late, updated.Status);
+ Assert.NotNull(updated.UpdatedAt);
+
+ // Report
+ var report = await service.GetAttendanceReportAsync(1);
+ Assert.True(report.ContainsKey(10));
+ Assert.True(report.ContainsKey(11));
+ Assert.Equal(AttendanceStatus.Late, report[10][new DateTime(2025,1,1)].Status);
+
+ // Bulk create/update
+ var bulkList = new List<Attendance>
+ {
+ new Attendance { ClassId =1, StudentId =11, Date = new DateTime(2025,1,1), ScheduleId =1, Status = AttendanceStatus.Present, CreatedBy =5 },
+ new Attendance { ClassId =1, StudentId =12, Date = new DateTime(2025,1,2), ScheduleId =1, Status = AttendanceStatus.Present, CreatedBy =5 }
+ };
+ var bulkResult = await service.BulkCreateOrUpdateAsync(bulkList);
+ Assert.True(bulkResult);
+
+ var all = (await service.GetAllAsync()).ToList();
+ Assert.Equal(3, all.Count);
+
+ // Delete
+ var del = await service.DeleteAsync(1);
+ Assert.True(del);
+ var afterDelete = (await service.GetAllAsync()).ToList();
+ Assert.Equal(2, afterDelete.Count);
+
+ // Verify persisted file content
+ var raw = await dataAccess.ReadAsync(_filePath);
+ Assert.Equal(2, raw.Count);
+ }
+ }
+}
